@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Srinikha's Mart</title>
-<meta name="claude:search" content="A friendly mini grocery store web page for a school project, with a closable Christmas and New Year sale banner showing a waving cartoon girl in a Santa hat and an offer code for an extra ₹10 off, in dark green and white. Shoppers browse illustrated grocery items by category, add them to a cart with plus and minus buttons, and see the bill total. At checkout it shows an itemised bill and a UPI payment QR code with the total amount, which can be scanned with PhonePe, Google Pay or any UPI app. Blue and white striped shop-awning look, like a kirana store or supermarket billing counter.">
+<meta name="claude:search" content="A friendly online grocery store for a school Science Exhibition project, styled like a real e-commerce site in dark green and white. Shoppers search, browse category tiles, add illustrated products with tags like Bestseller and Fresh to a basket, apply an exhibition offer code for a flat ₹10 off, and pay by scanning a UPI QR code with PhonePe or Google Pay. Includes a scrolling offer ticker, a banner with an animated cartoon family of four shopping with a trolley, and a footer, like a supermarket or kirana delivery app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -13,7 +13,7 @@
    PICTURE the green-and-white awning with the leaf wordmark logo on top, then the shelf of drawn products as the working grid
    COLOUR school-uniform dark green #14532d and white, lime #a3e635 accent, red only for errors
    TYPE Baloo 2 for the sign and totals, Nunito for text
-   LAYOUT laptop: shelf grid left, sticky cart right; phone: shelf, cart below, sticky total bar at bottom */
+   LAYOUT ticker, store header with search and basket, offer banner with family, perks, category tiles, product grid beside sticky basket, footer; phone stacks with a sticky total bar */
 :root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1a11);--ink:light-dark(#0f2a1a,#ecf6ef);--soft:light-dark(#4d6657,#a6c2b0);--brand:#14532d;--deep:#0f3d22;--tint:light-dark(#e8f3ec,#123222);--card:light-dark(#ffffff,#10261a);--line:light-dark(#d5e6da,#24412f);--lime:#a3e635;--tom:light-dark(#c81e2c,#ff7b86);--green:light-dark(#15803d,#4ade80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
@@ -29,94 +29,112 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 <body>
 
 <style>
+.ticker{background:#0b2e19;color:#e7f5ea;font-size:14px;font-weight:700;overflow:hidden;white-space:nowrap}
+.ticker div{display:inline-flex;gap:48px;padding:8px 0 8px 100%;animation:tick 32s linear infinite}
+.ticker b{color:var(--lime)}
+@keyframes tick{to{transform:translateX(-100%)}}
 .front{background:var(--brand);color:#fff;position:relative}
-.awn{height:46px;background:repeating-linear-gradient(90deg,#fff 0 40px,#14532d 40px 80px);position:relative}
-.awn::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:18px;background:radial-gradient(circle at 20px 0,#fff 19px,transparent 20px) 0 0/80px 18px repeat-x,radial-gradient(circle at 60px 0,#14532d 19px,transparent 20px) 0 0/80px 18px repeat-x}
-.sign{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:34px max(4vw,16px) 22px}
-.sign h1{margin:0;line-height:0}
-.logo img{width:clamp(210px,30vw,320px);height:auto;display:block}
-.sign p{margin:10px 0 0;opacity:.92}
-.sbtn{background:#fff;color:#14532d;border:0;border-radius:999px;padding:10px 18px;font-weight:800;min-height:44px}
+.awn{height:34px;background:repeating-linear-gradient(90deg,#fff 0 40px,#14532d 40px 80px);position:relative}
+.awn::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:radial-gradient(circle at 20px 0,#fff 19px,transparent 20px) 0 0/80px 14px repeat-x,radial-gradient(circle at 60px 0,#14532d 19px,transparent 20px) 0 0/80px 14px repeat-x}
+.nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;padding:26px max(4vw,16px) 18px;max-width:1300px;margin:0 auto}
+.nav h1{margin:0;line-height:0}
+.logo img{width:clamp(170px,20vw,236px);height:auto;display:block}
+.srch{position:relative}
+.srch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none}
+#q{width:100%;font-size:16px;padding:12px 16px 12px 44px;border:0;border-radius:999px;background:#fff;color:#0f2a1a;min-height:48px}
+.acts2{display:flex;gap:10px}
+.sbtn{display:inline-flex;align-items:center;gap:8px;background:transparent;color:#fff;border:2px solid rgb(255 255 255/.55);border-radius:999px;padding:8px 16px;font-weight:800;min-height:46px}
+.sbtn:hover{background:rgb(255 255 255/.12)}
+.bk{background:#fff;color:#14532d;border-color:#fff;position:relative}
+.bk:hover{background:#e8f3ec}
+.badge{min-width:24px;height:24px;border-radius:12px;background:var(--lime);color:#0f2a1a;font-size:13px;display:inline-grid;place-items:center;padding:0 6px}
+.tagline{max-width:1300px;margin:0 auto;padding:0 max(4vw,16px) 16px;color:#d5ecdc;font-weight:700;font-size:15px}
+@media(max-width:760px){.nav{grid-template-columns:minmax(0,1fr) auto;gap:14px}.srch{grid-column:1/-1;grid-row:2}.sbtn .lbl{display:none}}
 </style>
+<div class="ticker" aria-label="Shop announcements"><div><span><b>Science Exhibition special:</b> ₹10 off every bill with code DPSS</span><span>Quality products at unbeatable prices</span><span>Fresh stock, handpicked every day</span><span>Pay in seconds with PhonePe, Google Pay or any UPI app</span><span><b>Science Exhibition special:</b> ₹10 off every bill with code DPSS</span></div></div>
 <header class="front">
   <div class="awn" aria-hidden="true"></div>
-  <div class="sign">
-    <div>
-      <h1 class="logo"><img src="assets/logo-white.svg" alt="Srinikha's Mart" width="300" height="117"></h1>
-      <p>Fresh groceries, fair prices. Pick, pay by UPI, done.</p>
+  <div class="nav">
+    <h1 class="logo"><img src="assets/logo-white.svg" alt="Srinikha's Mart" width="236" height="92"></h1>
+    <div class="srch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search for rice, milk, chips…" aria-label="Search products"></div>
+    <div class="acts2">
+      <button class="sbtn" id="openSet" aria-label="Shop settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l1.5-5h15L21 10"/><path d="M4 10v10h16V10"/><path d="M3 10h18"/><path d="M10 20v-5h4v5"/></svg><span class="lbl">Shop settings</span></button>
+      <button class="sbtn bk" id="goCart" aria-label="Go to basket"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg><span class="lbl">Basket</span><span class="badge" id="ncount">0</span></button>
     </div>
-    <button class="sbtn" id="openSet">Shop settings</button>
   </div>
+  <p class="tagline">Quality products at unbeatable prices. Fresh groceries, delivered to your basket in a click.</p>
 </header>
 
 <style>
-.sale{position:relative;overflow:hidden;background:var(--deep);color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(10px,3vw,28px);padding:12px max(4vw,16px)}
+.sale{position:relative;overflow:hidden;background:var(--deep);color:#fff;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"txt fam";align-items:center;gap:clamp(16px,3vw,36px);padding:clamp(22px,3vw,36px) max(4vw,16px)}
 .sale[hidden]{display:none}
-.sale .girl{width:clamp(84px,14vw,124px);height:auto;display:block;position:relative;z-index:1}
-.sale .txt{position:relative;z-index:1}
-.sale h2{font-size:clamp(22px,3.6vw,36px);font-weight:800}
-.sale p{margin:4px 0 0;font-weight:600}
-.live{display:inline-flex;align-items:center;gap:6px;background:var(--lime);color:#0f2a1a;border-radius:999px;padding:3px 12px;font-weight:800;font-size:14px;margin-bottom:6px}
+.sale .txt{grid-area:txt;position:relative;z-index:1;max-width:620px;justify-self:end}
+.sale h2{font-size:clamp(30px,4.4vw,50px);font-weight:800;margin-top:6px}
+.sale h2 em{font-style:normal;color:var(--lime)}
+.sale p{margin:10px 0 0;font-weight:600;color:#d5ecdc;max-width:52ch}
+.live{display:inline-flex;align-items:center;gap:6px;background:var(--lime);color:#0f2a1a;border-radius:999px;padding:3px 12px;font-weight:800;font-size:14px}
 .live i{width:9px;height:9px;border-radius:50%;background:#14532d;animation:blink 1.2s infinite}
-.x{position:relative;z-index:1;align-self:start;width:44px;height:44px;border-radius:50%;border:2px solid rgb(255 255 255/.7);background:rgb(0 0 0/.15);color:#fff;font-size:22px;font-weight:800;line-height:1}
-.x:hover{background:rgb(0 0 0/.3)}
-.snow{position:absolute;inset:0;pointer-events:none;z-index:0}
-.snow b{position:absolute;top:-10px;width:6px;height:6px;border-radius:50%;background:#fff;opacity:.45;animation:fall linear infinite}
-.arm{transform-origin:78px 112px;animation:wave 1.4s ease-in-out infinite}
-@keyframes fall{to{transform:translateY(170px)}}
-@keyframes wave{0%,100%{transform:rotate(0)}50%{transform:rotate(-22deg)}}
+.cpn{display:inline-flex;align-items:center;gap:14px;margin-top:18px;background:#fff;color:#14532d;border:3px dashed #14532d;border-radius:14px;padding:10px 16px;box-shadow:0 0 0 4px var(--lime)}
+.cpn b{font-family:"Baloo 2",sans-serif;font-size:clamp(22px,3vw,30px);line-height:1.05}
+.cpn span{font-weight:700;font-size:15px;line-height:1.3}
+.cpn code{display:inline-block;margin-top:2px;background:#14532d;color:var(--lime);font:800 20px/1.2 "Baloo 2",sans-serif;letter-spacing:.12em;padding:2px 12px;border-radius:8px}
+.fam{grid-area:fam;width:100%;max-width:440px;height:auto;display:block;justify-self:start}
+.bob{animation:bob 2.4s ease-in-out infinite}
+.wave{animation:wave 1.3s ease-in-out infinite}
+.wheel{animation:spin 2s linear infinite}
+.trolley{animation:roll 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-5px)}}
+@keyframes wave{50%{transform:rotate(-24deg)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes roll{50%{transform:translateX(4px)}}
 @keyframes blink{50%{opacity:.3}}
-.sale{grid-template-areas:"girl txt cpn x"}
-.sale .girl{grid-area:girl}.sale .txt{grid-area:txt}.x{grid-area:x}
-.cpn{grid-area:cpn;position:relative;z-index:1;background:#fff;color:#14532d;border:3px dashed #14532d;border-radius:14px;padding:10px 16px;text-align:center;box-shadow:0 0 0 4px var(--lime);max-width:300px}
-.cpn b{display:block;font-family:"Baloo 2",sans-serif;font-size:clamp(22px,3vw,30px);line-height:1.05}
-.cpn span{display:block;font-weight:700;font-size:15px}
-.cpn code{display:inline-block;margin-top:6px;background:#14532d;color:var(--lime);font:800 22px/1.2 "Baloo 2",sans-serif;letter-spacing:.12em;padding:2px 14px;border-radius:8px}
-@media(max-width:820px){.sale{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"girl txt x" "cpn cpn cpn"}.cpn{max-width:none}}
-@media(max-width:520px){.sale p{font-size:14px}}
+.x{position:absolute;top:12px;right:12px;z-index:2;width:44px;height:44px;border-radius:50%;border:2px solid rgb(255 255 255/.7);background:rgb(0 0 0/.15);color:#fff;font-size:22px;font-weight:800;line-height:1}
+.x:hover{background:rgb(0 0 0/.3)}
+@media(max-width:760px){.sale{grid-template-columns:minmax(0,1fr);grid-template-areas:"txt" "fam"}.sale .txt{justify-self:start;padding-right:40px}.fam{justify-self:center;max-width:340px}}
 </style>
-<section class="sale" id="sale" aria-label="Christmas and New Year sale">
-  <div class="snow" id="snow" aria-hidden="true"></div>
-  <svg class="girl" viewBox="0 0 120 160" role="img" aria-label="Cartoon girl in a Santa hat waving">
-    <ellipse cx="60" cy="154" rx="34" ry="5" fill="#000" opacity=".2"/>
-    <path d="M30 160 Q30 112 60 108 Q90 112 90 160Z" fill="#ffffff"/>
-    <path d="M60 108 Q90 112 90 160 L60 160Z" fill="#000" opacity=".12"/>
-    <path d="M44 112 L60 128 L76 112" fill="none" stroke="#a3e635" stroke-width="5" stroke-linecap="round"/>
-    <g class="arm"><path d="M80 118 Q98 104 100 84" stroke="#ffffff" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="100" cy="80" r="7" fill="#b97a50"/></g>
-    <path d="M38 118 Q26 134 34 150" stroke="#ffffff" stroke-width="12" stroke-linecap="round" fill="none"/>
-    <path d="M30 70 Q22 100 32 118" stroke="#2b1a12" stroke-width="9" stroke-linecap="round" fill="none"/>
-    <path d="M90 70 Q98 100 88 118" stroke="#2b1a12" stroke-width="9" stroke-linecap="round" fill="none"/>
-    <circle cx="32" cy="120" r="5" fill="#a3e635"/><circle cx="88" cy="120" r="5" fill="#a3e635"/>
-    <rect x="53" y="94" width="14" height="16" rx="5" fill="#a86b45"/>
-    <circle cx="60" cy="72" r="30" fill="#c68a5e"/>
-    <path d="M60 72 m0 -30 a30 30 0 0 1 0 60Z" fill="#000" opacity=".06"/>
-    <path d="M30 70 Q30 46 60 44 Q90 46 90 70 Q78 56 60 58 Q44 56 30 70Z" fill="#2b1a12"/>
-    <circle cx="49" cy="74" r="4" fill="#1d1d1d"/><circle cx="71" cy="74" r="4" fill="#1d1d1d"/>
-    <circle cx="50.5" cy="72.5" r="1.3" fill="#fff"/><circle cx="72.5" cy="72.5" r="1.3" fill="#fff"/>
-    <circle cx="42" cy="84" r="5" fill="#e76f51" opacity=".45"/><circle cx="78" cy="84" r="5" fill="#e76f51" opacity=".45"/>
-    <path d="M50 86 Q60 96 70 86" fill="#7a1f1f"/>
-    <circle cx="60" cy="62" r="2" fill="#c1121f"/>
-    <path d="M28 50 Q44 10 86 22 Q100 26 104 40 L88 48 Z" fill="#d62828"/>
-    <path d="M60 30 Q86 18 100 38" fill="none" stroke="#000" stroke-width="0" />
-    <rect x="24" y="44" width="70" height="12" rx="6" fill="#fff"/>
-    <circle cx="104" cy="42" r="8" fill="#fff"/>
-  </svg>
+<section class="sale" id="sale" aria-label="Science Exhibition offer">
   <div class="txt">
-    <span class="live"><i></i>Live now</span>
-    <h2>Christmas and New Year Sale</h2>
-    <p>Festive shopping at Srinikha's Mart. Fill your basket and pay by UPI.</p>
+    <span class="live"><i></i>Science Exhibition special</span>
+    <h2>Shop smart. Save <em>₹10</em> on every bill.</h2>
+    <p>Visiting the Science Exhibition? Fill your basket with quality products at unbeatable prices and get a flat ₹10 off at checkout.</p>
+    <div class="cpn" role="note" aria-label="Exhibition offer code"><b>₹10 off</b><span>Use code<br><code>DPSS</code></span></div>
   </div>
-  <div class="cpn" role="note" aria-label="Science Exhibition offer"><b>Extra ₹10 off</b><span>for the Science Exhibition</span><span>Use code <code>DPSS</code></span></div>
-  <button class="x" id="saleX" aria-label="Close sale banner">×</button>
+  <svg class="fam" viewBox="0 0 380 232" role="img" aria-label="Cartoon family of four, dad, mum, a girl and a boy, shopping with a trolley"><ellipse cx="190" cy="222" rx="180" ry="8" fill="#000" opacity=".18"/><g class="bob" style="animation-delay:0s"><rect x="31.9" y="154.8" width="13.1" height="65.2" rx="4" fill="#24405a"/><rect x="51.0" y="154.8" width="13.1" height="65.2" rx="4" fill="#24405a"/><ellipse cx="37.9" cy="220" rx="10.1" ry="4" fill="#1d1d1d"/><ellipse cx="58.1" cy="220" rx="10.1" ry="4" fill="#1d1d1d"/><rect x="25.3" y="91.0" width="45.4" height="63.8" rx="10" fill="#ffffff"/><rect x="48.0" y="91.0" width="22.7" height="63.8" rx="10" fill="#000" opacity=".1"/><path d="M69.2 99.0 L78.2 146.8" stroke="#ffffff" stroke-width="10.1" stroke-linecap="round"/><circle cx="79.2" cy="150.0" r="6.0" fill="#c68a5e"/><path d="M26.8 99.0 L17.8 146.8" stroke="#ffffff" stroke-width="10.1" stroke-linecap="round"/><circle cx="16.8" cy="150.0" r="6.0" fill="#c68a5e"/><circle cx="48.0" cy="70.5" r="18.5" fill="#c68a5e"/><path d="M29.5 69.6 Q29.5 49.2 48.0 50.2 Q66.5 49.2 66.5 69.6 Q55.4 59.4 29.5 69.6Z" fill="#2b1a12"/><circle cx="41.5" cy="72.3" r="1.8" fill="#1d1d1d"/><circle cx="54.5" cy="72.3" r="1.8" fill="#1d1d1d"/><path d="M41.5 78.8 Q48.0 85.3 54.5 78.8" stroke="#7a1f1f" stroke-width="2" fill="none" stroke-linecap="round"/><path d="M39.7 76.4 Q48.0 73.3 56.3 76.4" stroke="#2b1a12" stroke-width="3" fill="none" stroke-linecap="round"/></g><g class="bob" style="animation-delay:0.3s"><rect x="97.6" y="162.0" width="11.7" height="58.0" rx="4" fill="#0f2a1a"/><rect x="114.7" y="162.0" width="11.7" height="58.0" rx="4" fill="#0f2a1a"/><ellipse cx="103.0" cy="220" rx="9.0" ry="4" fill="#1d1d1d"/><ellipse cx="121.0" cy="220" rx="9.0" ry="4" fill="#1d1d1d"/><path d="M89.5 189.0 L95.8 111.0 Q112.0 101.0 128.2 111.0 L134.5 189.0Z" fill="#ffffff"/><path d="M95.8 111.0 L134.5 189.0" stroke="#a3e635" stroke-width="5"/><path d="M130.9 113.0 L139.0 155.8" stroke="#ffffff" stroke-width="9.0" stroke-linecap="round"/><circle cx="139.9" cy="158.6" r="5.4" fill="#b97a50"/><path d="M93.1 113.0 L85.0 155.8" stroke="#ffffff" stroke-width="9.0" stroke-linecap="round"/><circle cx="84.1" cy="158.6" r="5.4" fill="#b97a50"/><circle cx="126.8" cy="76.6" r="9.1" fill="#1d120c"/><circle cx="112.0" cy="86.5" r="16.5" fill="#b97a50"/><path d="M95.5 85.7 Q95.5 67.5 112.0 68.3 Q128.5 67.5 128.5 85.7 Q118.6 76.6 95.5 85.7Z" fill="#1d120c"/><circle cx="106.2" cy="88.2" r="1.7" fill="#1d1d1d"/><circle cx="117.8" cy="88.2" r="1.7" fill="#1d1d1d"/><path d="M106.2 93.9 Q112.0 99.7 117.8 93.9" stroke="#7a1f1f" stroke-width="2" fill="none" stroke-linecap="round"/></g><g class="bob" style="animation-delay:0.6s"><rect x="162.0" y="180.4" width="8.1" height="39.6" rx="4" fill="#0f2a1a"/><rect x="173.9" y="180.4" width="8.1" height="39.6" rx="4" fill="#0f2a1a"/><ellipse cx="165.8" cy="220" rx="6.2" ry="4" fill="#1d1d1d"/><ellipse cx="178.2" cy="220" rx="6.2" ry="4" fill="#1d1d1d"/><rect x="158.9" y="140.9" width="26.2" height="23.7" rx="8" fill="#ffffff"/><path d="M157.0 186.4 L159.5 162.6 L184.5 162.6 L187.0 186.4Z" fill="#14532d"/><path d="M158.3 163.8 V184.4" stroke="#2d7a4a" stroke-width="2"/><path d="M165.1 163.8 V184.4" stroke="#2d7a4a" stroke-width="2"/><path d="M172.0 163.8 V184.4" stroke="#2d7a4a" stroke-width="2"/><path d="M178.9 163.8 V184.4" stroke="#2d7a4a" stroke-width="2"/><path d="M185.7 163.8 V184.4" stroke="#2d7a4a" stroke-width="2"/><g class="wave" style="transform-origin:185.1px 148.9px"><path d="M185.1 148.9 L196.0 128.1" stroke="#ffffff" stroke-width="6.2" stroke-linecap="round"/><circle cx="196.6" cy="126.0" r="4.1" fill="#d29a6a"/></g><path d="M158.9 148.9 L153.3 178.5" stroke="#ffffff" stroke-width="6.2" stroke-linecap="round"/><circle cx="152.7" cy="180.5" r="3.7" fill="#d29a6a"/><path d="M160.6 127.4 Q154.6 145.7 162.6 152.6" stroke="#2b1a12" stroke-width="6" stroke-linecap="round" fill="none"/><path d="M183.4 127.4 Q189.4 145.7 181.4 152.6" stroke="#2b1a12" stroke-width="6" stroke-linecap="round" fill="none"/><circle cx="172.0" cy="127.4" r="11.4" fill="#d29a6a"/><path d="M160.6 126.9 Q160.6 114.3 172.0 114.9 Q183.4 114.3 183.4 126.9 Q176.6 120.6 160.6 126.9Z" fill="#2b1a12"/><circle cx="168.0" cy="128.6" r="1.6" fill="#1d1d1d"/><circle cx="176.0" cy="128.6" r="1.6" fill="#1d1d1d"/><path d="M168.0 132.6 Q172.0 136.6 176.0 132.6" stroke="#7a1f1f" stroke-width="2" fill="none" stroke-linecap="round"/></g><g class="bob" style="animation-delay:0.9s"><rect x="217.2" y="185.2" width="7.2" height="34.8" rx="4" fill="#24405a"/><rect x="227.7" y="185.2" width="7.2" height="34.8" rx="4" fill="#24405a"/><ellipse cx="220.5" cy="220" rx="5.5" ry="4" fill="#1d1d1d"/><ellipse cx="231.5" cy="220" rx="5.5" ry="4" fill="#1d1d1d"/><rect x="213.6" y="150.2" width="24.8" height="35.0" rx="10" fill="#a3e635"/><rect x="226.0" y="150.2" width="12.4" height="35.0" rx="10" fill="#000" opacity=".1"/><g class="wave" style="transform-origin:237.6px 158.2px"><path d="M237.6 158.2 L247.3 139.8" stroke="#a3e635" stroke-width="5.5" stroke-linecap="round"/><circle cx="247.8" cy="138.0" r="3.6" fill="#c08055"/></g><path d="M214.4 158.2 L209.4 184.5" stroke="#a3e635" stroke-width="5.5" stroke-linecap="round"/><circle cx="208.9" cy="186.2" r="3.3" fill="#c08055"/><circle cx="226.0" cy="138.1" r="10.1" fill="#c08055"/><path d="M215.9 137.6 Q215.9 126.5 226.0 127.0 Q236.1 126.5 236.1 137.6 Q230.0 132.0 215.9 137.6Z" fill="#1d120c"/><circle cx="222.5" cy="139.1" r="1.6" fill="#1d1d1d"/><circle cx="229.5" cy="139.1" r="1.6" fill="#1d1d1d"/><path d="M222.5 142.7 Q226.0 146.2 229.5 142.7" stroke="#7a1f1f" stroke-width="2" fill="none" stroke-linecap="round"/></g><g class="trolley"><path d="M262 120 H282 L296 186 H352 L362 138 H288" fill="none" stroke="#ffffff" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/><path d="M290 138 H362 L352 186 H298Z" fill="#ffffff" opacity=".18"/><circle cx="312" cy="128" r="13" fill="#d62828"/><path d="M312 116 q3 -6 8 -6" stroke="#2d6a4f" stroke-width="3" fill="none"/><rect x="324" y="108" width="16" height="30" rx="3" fill="#fb8500"/><rect x="326" y="104" width="12" height="6" rx="2" fill="#2a9d8f"/><path d="M342 132 q6 -26 14 -22 q2 14 -14 22Z" fill="#a3e635"/><g class="wheel" style="transform-origin:304px 204px"><circle cx="304" cy="204" r="10" fill="#0f2a1a" stroke="#ffffff" stroke-width="4"/><path d="M304 196 V212 M296 204 H312" stroke="#ffffff" stroke-width="2"/></g><g class="wheel" style="transform-origin:346px 204px"><circle cx="346" cy="204" r="10" fill="#0f2a1a" stroke="#ffffff" stroke-width="4"/><path d="M346 196 V212 M338 204 H354" stroke="#ffffff" stroke-width="2"/></g></g></svg>
+  <button class="x" id="saleX" aria-label="Close offer banner">×</button>
+</section>
+
+<style>
+.perks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:1300px;margin:0 auto;padding:20px max(4vw,16px) 0}
+.perk{display:flex;gap:12px;align-items:center;background:var(--tint);border-radius:14px;padding:14px}
+.perk svg{flex:none;color:var(--green)}
+.perk b{display:block;font-size:15px;line-height:1.25}
+.perk span{font-size:13px;color:var(--soft)}
+@media(max-width:900px){.perks{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:420px){.perks{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="perks" aria-label="Why shop with us">
+  <div class="perk"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2l3 6 6.5 1-4.7 4.6 1.1 6.4L12 17l-5.9 3 1.1-6.4L2.5 9 9 8z"/></svg><div><b>Quality products</b><span>at unbeatable prices</span></div></div>
+  <div class="perk"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c8 0 14-6 14-14-8 0-14 6-14 14z"/><path d="M5 19l7-7"/></svg><div><b>Fresh every day</b><span>handpicked fruits and veggies</span></div></div>
+  <div class="perk"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><path d="M14 14h3v3h-3zM20 14v.01M14 20h.01M17 20h4v-3"/></svg><div><b>Scan and pay</b><span>PhonePe, GPay or any UPI app</span></div></div>
+  <div class="perk"><svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 12v9H4v-9"/><path d="M2 7h20v5H2z"/><path d="M12 21V7"/><path d="M12 7H8a2.5 2.5 0 1 1 0-5c3 0 4 5 4 5zM12 7h4a2.5 2.5 0 1 0 0-5c-3 0-4 5-4 5z"/></svg><div><b>Exhibition offer</b><span>flat ₹10 off with code DPSS</span></div></div>
 </section>
 
 <style>
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;padding:22px max(4vw,16px) 40px;max-width:1300px;margin:0 auto}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
-.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;min-height:44px}
-.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
-#q{flex:1 1 200px;font-size:16px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
+.sec{font-size:26px;font-weight:800;margin:0 0 12px}
+.sech{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 16px;margin-top:22px}
+.cats{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 10px;scroll-snap-type:x mandatory}
+.cat{flex:1 0 98px;scroll-snap-align:start;display:flex;flex-direction:column;align-items:center;gap:6px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:16px;padding:10px 6px;font-weight:700;font-size:14px;line-height:1.2;text-align:center}
+.cat:hover{border-color:var(--green)}
+.cat .ci{color:var(--green);width:64px;height:64px;border-radius:50%;background:var(--tint);display:grid;place-items:center;overflow:hidden}
+.cat .ci img{width:54px;height:54px}
+.cat[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
+.cat[aria-pressed=true] .ci{background:#fff;color:#15803d}
+.item{position:relative}
+.tag{position:absolute;top:18px;left:18px;z-index:1;background:var(--lime);color:#0f2a1a;font-size:12px;font-weight:800;border-radius:999px;padding:2px 10px}
 .note{font-size:13px;color:var(--soft);margin:0 0 12px}
+.grid{margin-top:4px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
 .ic{height:104px;background:var(--tint);border-radius:12px;display:grid;place-items:center;overflow:hidden}
@@ -135,9 +153,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 </style>
 <main class="wrap">
   <section aria-label="Products">
-    <div class="tools" id="cats"></div>
-    <div class="tools"><input id="q" type="search" placeholder="Search products" aria-label="Search products"></div>
-    <p class="note" id="src">Loading products…</p>
+    <h2 class="sec">Shop by category</h2>
+    <div class="cats" id="cats"></div>
+    <div class="sech"><h2 class="sec" id="gridTitle">All products</h2><span class="note" id="src">Loading products…</span></div>
     <div class="grid" id="grid"></div>
   </section>
 
@@ -159,6 +177,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 .pmsg{font-size:14px;min-height:1.3em;margin-bottom:4px;font-weight:700}
 .pmsg.good{color:var(--green)}.pmsg.bad{color:var(--tom)}
 .sub{color:var(--soft);font-size:15px}.disc{color:var(--green);font-weight:800}
+.tot [hidden]{display:none}
 .bar{display:none}
 @media(max-width:860px){.cart{position:static}.bar{display:flex;position:sticky;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:12px;background:var(--brand);color:#fff;padding:10px max(4vw,16px)}.bar .big{font-size:26px}.bar button{background:var(--lime);color:#0f2a1a;border:0;border-radius:12px;padding:10px 18px;font-weight:800;min-height:44px}}
 </style>
@@ -176,6 +195,23 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
     </div>
   </aside>
 </main>
+<style>
+.foot{background:#0b2e19;color:#d5ecdc;margin-top:24px}
+.foot .in{max-width:1300px;margin:0 auto;padding:32px max(4vw,16px);display:grid;grid-template-columns:minmax(0,1.3fr) repeat(2,minmax(0,1fr));gap:24px}
+.foot img{width:180px;height:auto;display:block;margin-bottom:10px}
+.foot h3{font-size:18px;color:#fff;margin-bottom:8px}
+.foot p{margin:0 0 6px;font-size:14px}
+.foot .cr{border-top:1px solid rgb(255 255 255/.12);text-align:center;font-size:13px;padding:12px 16px}
+@media(max-width:700px){.foot .in{grid-template-columns:minmax(0,1fr)}}
+</style>
+<footer class="foot">
+  <div class="in">
+    <div><img src="assets/logo-white.svg" alt="Srinikha's Mart" width="180" height="70"><p>Quality products at unbeatable prices. A Grade IV Science Exhibition project that works like a real online store.</p></div>
+    <div><h3>Shop with us</h3><p>Browse by category or search</p><p>Add to basket, apply code DPSS</p><p>Scan the QR code to pay</p></div>
+    <div><h3>We accept</h3><p>PhonePe, Google Pay, Paytm and every UPI app</p><p>Sample products and prices for the exhibition</p></div>
+  </div>
+  <div class="cr">© 2026 Srinikha's Mart</div>
+</footer>
 <div class="bar" id="bar"><div><div id="bcnt">0 items</div><div class="big nw" id="btot">₹0</div></div><button id="bgo">Checkout</button></div>
 
 <style>
@@ -254,13 +290,13 @@ const FALLBACK=[
  ["Apples","1 kg","Fruits & veggies",180,"fruit","#d62828"],
  ["Tomatoes","1 kg","Fruits & veggies",30,"fruit","#ef233c"],
  ["Onions","1 kg","Fruits & veggies",40,"fruit","#9d4edd"]
-].map(p=>mk(p[0],p[1],p[2],p[3],p[4],p[5]));
+].map(p=>mk(p[0],p[1],p[2],p[3],p[4],p[5],{"Toor Dal":"Bestseller","Potato Chips":"Bestseller","Bananas":"Fresh","Tomatoes":"Fresh","Toned Milk":"Fresh","Chocolate Bar":"Kids' pick","Detergent Powder":"Value pick"}[p[0]]||""));
 let P=FALLBACK,CATS=[];
-function mk(name,unit,cat,price,kind,col){
+function mk(name,unit,cat,price,kind,col,tag){
  name=String(name??"").trim();
  kind=String(kind??"").trim().toLowerCase();col=String(col??"").trim();
  return {id:name.toLowerCase(),name,unit:String(unit??"").trim(),cat:String(cat??"").trim()||"Others",price:Math.round(parseFloat(String(price).replace(/[^\d.]/g,""))*100)/100,
-  kind:SHAPES.includes(kind)?kind:"packet",col:/^#[0-9a-f]{3,8}$/i.test(col)||/^[a-z]{3,20}$/i.test(col)?col:"#8ecae6"};
+  tag:String(tag??"").trim().slice(0,18),kind:SHAPES.includes(kind)?kind:"packet",col:/^#[0-9a-f]{3,8}$/i.test(col)||/^[a-z]{3,20}$/i.test(col)?col:"#8ecae6"};
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rs=n=>"₹"+n.toLocaleString("en-IN",{maximumFractionDigits:2});
@@ -295,16 +331,18 @@ const slugOf=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,""
 document.addEventListener("error",e=>{const im=e.target;if(im.tagName!=="IMG"||!im.parentNode?.classList?.contains("ic"))return;const p=P.find(x=>x.id===im.parentNode.dataset.id);if(p)im.parentNode.innerHTML=shape(p.kind,p.col)},true);
 const qtyCtl=p=>cart[p.id]?`<div class="qty"><button data-d="-1" data-id="${p.id}" aria-label="Remove one ${esc(p.name)}">−</button><span>${cart[p.id]}</span><button data-d="1" data-id="${p.id}" aria-label="Add one more ${esc(p.name)}">+</button></div>`:`<button class="add" data-d="1" data-id="${p.id}">Add</button>`;
 
-function renderCats(){$("cats").innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
+const ALLIC='<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>';
+function renderCats(){$("cats").innerHTML=CATS.map(c=>{const p=P.find(x=>x.cat===c);const im=c==="All"||!p?ALLIC:`<img src="icons/${slugOf(p.name)}.svg" alt="" width="54" height="54">`;return `<button class="cat" aria-pressed="${c===cat}" data-c="${esc(c)}"><span class="ci">${im}</span>${esc(c==="All"?"All products":c)}</button>`}).join("")}
 function renderGrid(){
  const list=P.filter(p=>(cat==="All"||p.cat===cat)&&p.name.toLowerCase().includes(q));
- $("grid").innerHTML=list.length?list.map(p=>`<article class="item"><div class="ic" data-id="${esc(p.id)}"><img src="icons/${slugOf(p.name)}.svg" alt="" loading="lazy" width="96" height="96"></div><h3>${esc(p.name)}</h3><span class="unit">${esc(p.unit)}</span><div class="row"><span class="price nw">${rs(p.price)}</span>${qtyCtl(p)}</div></article>`).join(""):`<div class="empty">No products match “${esc(q)}”.</div>`;
+ $("gridTitle").textContent=(q?"Results":cat==="All"?"All products":cat)+" ("+list.length+")";
+ $("grid").innerHTML=list.length?list.map(p=>`<article class="item">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}<div class="ic" data-id="${esc(p.id)}"><img src="icons/${slugOf(p.name)}.svg" alt="" loading="lazy" width="96" height="96"></div><h3>${esc(p.name)}</h3><span class="unit">${esc(p.unit)}</span><div class="row"><span class="price nw">${rs(p.price)}</span>${qtyCtl(p)}</div></article>`).join(""):`<div class="empty">No products match “${esc(q)}”.</div>`;
 }
 function renderCart(){
  const ids=Object.keys(cart);
  $("lines").innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id);return `<div class="ln"><div><b>${esc(p.name)}</b><small>${esc(p.unit)} · ${rs(p.price)} each</small></div>${qtyCtl(p)}<b class="nw">${rs(p.price*cart[id])}</b></div>`}).join(""):`<div class="empty">Your basket is empty. Add something from the shelf.</div>`;
  const c=count(),t=total(),lbl=c+(c===1?" item":" items");
- $("cnt").textContent=lbl;$("bcnt").textContent=lbl;$("total").textContent=rs(t);$("btot").textContent=rs(t);
+ $("cnt").textContent=lbl;$("ncount").textContent=c;$("bcnt").textContent=lbl;$("total").textContent=rs(t);$("btot").textContent=rs(t);
  const d=discount();$("subRow").hidden=$("discRow").hidden=!d;$("sub").textContent=rs(subtotal());$("disc").textContent="−"+rs(d);
  $("checkout").disabled=!c;$("bgo").disabled=!c;
 }
@@ -371,16 +409,16 @@ async function load(){
   const g=(row,k)=>{const key=Object.keys(row).find(h=>h.trim().toLowerCase().startsWith(k));return key?row[key]:""};
   const seen=new Set();
   const list=rows.filter(r=>String(g(r,"in stock")).trim().toLowerCase()!=="no")
-   .map(r=>mk(g(r,"product"),g(r,"pack"),g(r,"category"),g(r,"price"),g(r,"picture"),g(r,"colour")||g(r,"color")))
+   .map(r=>mk(g(r,"product"),g(r,"pack"),g(r,"category"),g(r,"price"),g(r,"picture"),g(r,"colour")||g(r,"color"),g(r,"tag")))
    .filter(p=>p.name&&isFinite(p.price)&&p.price>=0&&!seen.has(p.id)&&seen.add(p.id));
   if(!list.length)throw new Error("no products in sheet");
   setProducts(list,list.length+" products loaded from products.xlsx. Sample prices for the school exhibition.");
  }catch(e){setProducts(FALLBACK,"Showing the built-in sample list (products.xlsx could not be read). Sample prices for the school exhibition.")}
 }
 const sale=$("sale");
-try{if(sessionStorage.getItem("saleClosed"))sale.hidden=true}catch(e){}
-$("saleX").onclick=()=>{sale.hidden=true;try{sessionStorage.setItem("saleClosed","1")}catch(e){}};
-$("snow").innerHTML=Array.from({length:26},(_,i)=>`<b style="left:${(i*37)%100}%;animation-duration:${4+(i*7)%5}s;animation-delay:-${(i*13)%6}s;transform:scale(${.5+(i%4)*.25})"></b>`).join("");
+try{if(sessionStorage.getItem("offerClosed"))sale.hidden=true}catch(e){}
+$("saleX").onclick=()=>{sale.hidden=true;try{sessionStorage.setItem("offerClosed","1")}catch(e){}};
+$("goCart").onclick=()=>$("cartBox").scrollIntoView({behavior:"smooth",block:"start"});
 setProducts(FALLBACK,"Loading products…");load();
 }
 </script>
