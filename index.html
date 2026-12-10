@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Srinikha's Mart</title>
-<meta name="claude:search" content="A friendly online grocery store for a school Science Exhibition project, styled like a real e-commerce site in dark green and white. Shoppers search, browse category tiles, add illustrated products with tags like Bestseller and Fresh to a basket, apply an exhibition offer code for a flat ₹10 off, and pay by scanning a UPI QR code with PhonePe or Google Pay. A pop-up with a surprised cartoon girl announces the exhibition offer. Includes a scrolling offer ticker, a banner with an animated cartoon family of four shopping with a trolley, and a footer, like a supermarket or kirana delivery app.">
+<meta name="claude:search" content="A friendly online grocery store for a school Science Exhibition project, styled like a real e-commerce site in dark green and white. Shoppers search, browse category tiles, add illustrated products with tags like Bestseller and Fresh to a basket, apply an exhibition offer code for a flat ₹10 off, and pay by scanning a UPI QR code with PhonePe or Google Pay. A pop-up with an animated anime-style girl in a green hoodie announces the exhibition offer. Includes a scrolling offer ticker, a banner with an animated cartoon family of four shopping with a trolley, and a footer, like a supermarket or kirana delivery app.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
@@ -244,17 +244,18 @@ tfoot .sub td{font-size:16px;padding-top:4px}tfoot td{border:0;font-family:"Balo
 .back{background:var(--tint);color:var(--ink)}
 .save{background:var(--brand);color:#fff;width:100%;border:0;border-radius:10px;padding:10px;font-weight:800;min-height:44px}
 .thanks{padding:30px 22px;text-align:center}
-.wow{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center;padding:26px 70px 26px 26px}
-.wow svg{width:170px;height:170px;display:block;animation:popin .5s cubic-bezier(.2,1.6,.4,1) both}
+.wow{display:grid;gap:16px;padding:0 0 24px;text-align:center}
+.dlg:has(.wow){width:min(560px,100%)}
+.wow picture{display:block}
+.wow img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;animation:popin .5s cubic-bezier(.2,1.6,.4,1) both}
+.wow>div{padding:0 22px}
 .wow h2{font-size:clamp(30px,5vw,42px);font-weight:800;color:var(--brand)}
 .wow p{margin:8px 0 0;font-size:17px}
 .wow .big{font-family:"Baloo 2",sans-serif;font-size:44px;font-weight:800;color:#15803d;line-height:1}
 .wow code{background:var(--brand);color:var(--lime);font:800 20px/1.2 "Baloo 2",sans-serif;letter-spacing:.12em;padding:2px 12px;border-radius:8px}
 .wow .acts{padding:16px 0 0}
-.spark{animation:twinkle 1.4s ease-in-out infinite}
 @keyframes popin{from{transform:scale(.4);opacity:0}}
-@keyframes twinkle{50%{opacity:.25;transform:scale(.7)}}
-@media(max-width:560px){.wow{grid-template-columns:minmax(0,1fr);text-align:center;padding:26px 22px}.wow svg{margin:0 auto;width:150px;height:150px}}
+
 .thanks h2{font-size:38px;color:var(--green)}
 </style>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dTitle">
@@ -373,8 +374,7 @@ $("openSet").onclick=()=>openSettings();
 $("ov").addEventListener("click",e=>{if(e.target.id==="ov")close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 function close(){$("ov").classList.remove("on")}
-const GIRL=`<svg viewBox="0 0 200 200" role="img" aria-label="Cartoon girl looking surprised, hands on her cheeks"><circle cx="100" cy="104" r="92" fill="#e8f3ec"/><g class="spark" style="transform-origin:28px 40px"><path d="M28 26 L32 38 L44 42 L32 46 L28 58 L24 46 L12 42 L24 38Z" fill="#a3e635"/></g><g class="spark" style="transform-origin:172px 52px;animation-delay:.5s"><path d="M172 40 L175 49 L184 52 L175 55 L172 64 L169 55 L160 52 L169 49Z" fill="#15803d"/></g><g class="spark" style="transform-origin:180px 140px;animation-delay:.9s"><path d="M180 130 L182 137 L189 140 L182 143 L180 150 L178 143 L171 140 L178 137Z" fill="#a3e635"/></g><path d="M44 96 Q30 140 46 176" stroke="#2b1a12" stroke-width="16" stroke-linecap="round" fill="none"/><path d="M156 96 Q170 140 154 176" stroke="#2b1a12" stroke-width="16" stroke-linecap="round" fill="none"/><circle cx="46" cy="178" r="7" fill="#a3e635"/><circle cx="154" cy="178" r="7" fill="#a3e635"/><path d="M64 176 Q64 150 100 146 Q136 150 136 176 L136 200 L64 200Z" fill="#ffffff"/><path d="M86 150 L100 166 L114 150" fill="none" stroke="#14532d" stroke-width="5" stroke-linejoin="round"/><ellipse cx="100" cy="98" rx="52" ry="56" fill="#c68a5e"/><path d="M48 92 Q46 44 100 40 Q154 44 152 92 Q140 62 112 60 Q118 70 108 74 Q96 58 72 66 Q56 72 48 92Z" fill="#2b1a12"/><path d="M60 56 q-8 -10 -2 -20 M140 56 q8 -10 2 -20 M100 40 q-4 -12 4 -18" stroke="#2b1a12" stroke-width="5" stroke-linecap="round" fill="none"/><path d="M68 78 Q78 68 90 76" stroke="#2b1a12" stroke-width="4.5" stroke-linecap="round" fill="none"/><path d="M110 76 Q122 68 132 78" stroke="#2b1a12" stroke-width="4.5" stroke-linecap="round" fill="none"/><ellipse cx="80" cy="96" rx="11" ry="13" fill="#ffffff"/><ellipse cx="120" cy="96" rx="11" ry="13" fill="#ffffff"/><circle cx="80" cy="98" r="6.5" fill="#1d1d1d"/><circle cx="120" cy="98" r="6.5" fill="#1d1d1d"/><circle cx="82.5" cy="95" r="2.2" fill="#ffffff"/><circle cx="122.5" cy="95" r="2.2" fill="#ffffff"/><path d="M98 104 Q100 112 104 110" stroke="#a86b45" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="100" cy="128" rx="11" ry="14" fill="#7a1f1f"/><ellipse cx="100" cy="134" rx="7" ry="6" fill="#e76f51"/><circle cx="66" cy="116" r="8" fill="#e76f51" opacity=".35"/><circle cx="134" cy="116" r="8" fill="#e76f51" opacity=".35"/><g fill="#b97a50"><path d="M50 150 Q40 120 58 106 Q70 104 72 120 Q70 140 62 156Z"/><path d="M150 150 Q160 120 142 106 Q130 104 128 120 Q130 140 138 156Z"/></g><g stroke="#a86b45" stroke-width="2" stroke-linecap="round"><path d="M58 110 L64 124 M64 106 L68 122"/><path d="M142 110 L136 124 M136 106 L132 122"/></g><path d="M52 152 Q56 166 64 170 L72 160 Q62 154 60 148Z" fill="#b97a50"/><path d="M148 152 Q144 166 136 170 L128 160 Q138 154 140 148Z" fill="#b97a50"/></svg>`;
-function offerPop(){show(`<div class="wow">${GIRL}<div><h2 id="dTitle">Wow, really?!</h2><p>Science Exhibition offer</p><div class="big">Flat ₹10 off</div><p>on your bill. Use code <code>DPSS</code> at checkout.</p><div class="acts"><button class="ok" id="useCode">Apply code and shop</button></div></div></div>`);
+function offerPop(){show(`<div class="wow"><picture><source srcset="assets/offer-girl-first.jpg" media="(prefers-reduced-motion: reduce)"><img src="assets/offer-girl.webp" alt="An excited girl in a green and white hoodie clapping her hands to her cheeks" width="640" height="360"></picture><div><h2 id="dTitle">Wow, really?!</h2><p>Science Exhibition offer</p><div class="big">Flat ₹10 off</div><p>on your bill. Use code <code>DPSS</code> at checkout.</p><div class="acts"><button class="ok" id="useCode">Apply code and shop</button></div></div></div>`);
  $("useCode").onclick=()=>{promo="DPSS";$("promo").value="DPSS";promoMsg("Code DPSS applied: ₹10 off your bill.",1);render();close()};
  try{sessionStorage.setItem("popSeen","1")}catch(e){}}
 function show(html){$("dContent").innerHTML=html+'<button class="dx" id="dx" aria-label="Close">×</button>';$("dx").onclick=close;$("ov").classList.add("on");$("ov").scrollTop=0}
