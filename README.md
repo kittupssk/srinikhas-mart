@@ -26,6 +26,20 @@ Rules for the sheet:
 
 If the sheet can't be read, the website falls back to its built-in sample list.
 
+## Product icons and the icon agent
+
+Each product's picture is an SVG file in `icons/`, named after the product (for example, "Toor Dal" uses `icons/toor-dal.svg`). `ICON_GUIDE.md` describes the style.
+
+When you push a new `products.xlsx`, the **Product icon agent** workflow (`.github/workflows/product-icons.yml`) runs automatically:
+1. It lists the products that don't have an icon yet.
+2. Claude draws an icon for each one, following `ICON_GUIDE.md`.
+3. Every icon is checked to make sure it's valid and safe (no scripts or outside links).
+4. The new icons are committed and pushed, and the website is rebuilt.
+
+Until its icon arrives, a new product shows a plain packet shape. You can also run the agent by hand from the **Actions** tab (**Product icon agent → Run workflow**).
+
+**One-time setup:** add your Anthropic API key as a repository secret named `ANTHROPIC_API_KEY` (**Settings → Secrets and variables → Actions → New repository secret**). Each run uses a small amount of API credit, and only when new products need icons.
+
 ## Setting the UPI ID
 
 On the website, click **Shop settings** and enter your PhonePe UPI ID (PhonePe → Profile → UPI ID). It is saved only in that browser on that device and is never stored in this repository.

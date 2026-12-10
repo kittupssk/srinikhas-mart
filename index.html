@@ -118,7 +118,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mango);outline-
 .note{font-size:13px;color:var(--soft);margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
-.item svg{width:100%;height:96px;background:var(--blue2);border-radius:12px}
+.ic{height:104px;background:var(--blue2);border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.ic img{width:96px;height:96px;display:block}
+.ic svg{width:100%;height:96px}
 .item h3{font-size:18px;font-weight:600}
 .unit{font-size:13px;color:var(--soft)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
@@ -285,12 +287,14 @@ const PROMOS={DPSS:{label:"DPSS offer (10% off)",pct:10}};
 let promo=store.get("promo","");
 const discount=()=>promo&&PROMOS[promo]?Math.round(subtotal()*PROMOS[promo].pct)/100:0;
 const total=()=>Math.round((subtotal()-discount())*100)/100;
+const slugOf=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+document.addEventListener("error",e=>{const im=e.target;if(im.tagName!=="IMG"||!im.parentNode?.classList?.contains("ic"))return;const p=P.find(x=>x.id===im.parentNode.dataset.id);if(p)im.parentNode.innerHTML=shape(p.kind,p.col)},true);
 const qtyCtl=p=>cart[p.id]?`<div class="qty"><button data-d="-1" data-id="${p.id}" aria-label="Remove one ${esc(p.name)}">−</button><span>${cart[p.id]}</span><button data-d="1" data-id="${p.id}" aria-label="Add one more ${esc(p.name)}">+</button></div>`:`<button class="add" data-d="1" data-id="${p.id}">Add</button>`;
 
 function renderCats(){$("cats").innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
 function renderGrid(){
  const list=P.filter(p=>(cat==="All"||p.cat===cat)&&p.name.toLowerCase().includes(q));
- $("grid").innerHTML=list.length?list.map(p=>`<article class="item">${shape(p.kind,p.col)}<h3>${esc(p.name)}</h3><span class="unit">${esc(p.unit)}</span><div class="row"><span class="price nw">${rs(p.price)}</span>${qtyCtl(p)}</div></article>`).join(""):`<div class="empty">No products match “${esc(q)}”.</div>`;
+ $("grid").innerHTML=list.length?list.map(p=>`<article class="item"><div class="ic" data-id="${esc(p.id)}"><img src="icons/${slugOf(p.name)}.svg" alt="" loading="lazy" width="96" height="96"></div><h3>${esc(p.name)}</h3><span class="unit">${esc(p.unit)}</span><div class="row"><span class="price nw">${rs(p.price)}</span>${qtyCtl(p)}</div></article>`).join(""):`<div class="empty">No products match “${esc(q)}”.</div>`;
 }
 function renderCart(){
  const ids=Object.keys(cart);
