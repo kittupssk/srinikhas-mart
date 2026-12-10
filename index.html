@@ -4,24 +4,24 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Srinikha's Mart</title>
-<meta name="claude:search" content="A friendly mini grocery store web page for a school project, with a closable Christmas and New Year sale banner showing a waving cartoon girl in a Santa hat and an offer code for an extra 10% discount. Shoppers browse illustrated grocery items by category, add them to a cart with plus and minus buttons, and see the bill total. At checkout it shows an itemised bill and a UPI payment QR code with the total amount, which can be scanned with PhonePe, Google Pay or any UPI app. Blue and white striped shop-awning look, like a kirana store or supermarket billing counter.">
+<meta name="claude:search" content="A friendly mini grocery store web page for a school project, with a closable Christmas and New Year sale banner showing a waving cartoon girl in a Santa hat and an offer code for an extra ₹10 off, in dark green and white. Shoppers browse illustrated grocery items by category, add them to a cart with plus and minus buttons, and see the bill total. At checkout it shows an itemised bill and a UPI payment QR code with the total amount, which can be scanned with PhonePe, Google Pay or any UPI app. Blue and white striped shop-awning look, like a kirana store or supermarket billing counter.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday shop, cheerful but tidy: a child's project that works for real
    IDEA a neighbourhood kirana / mini mart with a striped awning and a billing counter
-   PICTURE the awning-and-signboard storefront on top, then the shelf of drawn products as the working grid
-   COLOUR white shelf ground, awning blue #1659c7 with white stripes, mango #ffb703 for prices, tomato #e63946 accent
+   PICTURE the green-and-white awning with the leaf wordmark logo on top, then the shelf of drawn products as the working grid
+   COLOUR school-uniform dark green #14532d and white, lime #a3e635 accent, red only for errors
    TYPE Baloo 2 for the sign and totals, Nunito for text
    LAYOUT laptop: shelf grid left, sticky cart right; phone: shelf, cart below, sticky total bar at bottom */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1626);--ink:light-dark(#10213f,#eef3fb);--soft:light-dark(#5a6a85,#a9b6cc);--blue:#1659c7;--blue2:light-dark(#e8f0fd,#16284a);--card:light-dark(#ffffff,#13213a);--line:light-dark(#dbe4f2,#26375a);--mango:#ffb703;--tom:#e63946;--green:light-dark(#0f8a4b,#3ccf83)}
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0a1a11);--ink:light-dark(#0f2a1a,#ecf6ef);--soft:light-dark(#4d6657,#a6c2b0);--brand:#14532d;--deep:#0f3d22;--tint:light-dark(#e8f3ec,#123222);--card:light-dark(#ffffff,#10261a);--line:light-dark(#d5e6da,#24412f);--lime:#a3e635;--tom:light-dark(#c81e2c,#ff7b86);--green:light-dark(#15803d,#4ade80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
 *{box-sizing:border-box;min-width:0}
 html,body{margin:0}
 body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
 button{font:inherit;cursor:pointer}
-button:focus-visible,input:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
 .nw{white-space:nowrap}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -29,19 +29,20 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mango);outline-
 <body>
 
 <style>
-.front{background:var(--blue);color:#fff;position:relative}
-.awn{height:46px;background:repeating-linear-gradient(90deg,#fff 0 40px,#1659c7 40px 80px);position:relative}
-.awn::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:18px;background:radial-gradient(circle at 20px 0,#fff 19px,transparent 20px) 0 0/80px 18px repeat-x,radial-gradient(circle at 60px 0,#1659c7 19px,transparent 20px) 0 0/80px 18px repeat-x}
+.front{background:var(--brand);color:#fff;position:relative}
+.awn{height:46px;background:repeating-linear-gradient(90deg,#fff 0 40px,#14532d 40px 80px);position:relative}
+.awn::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:18px;background:radial-gradient(circle at 20px 0,#fff 19px,transparent 20px) 0 0/80px 18px repeat-x,radial-gradient(circle at 60px 0,#14532d 19px,transparent 20px) 0 0/80px 18px repeat-x}
 .sign{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:34px max(4vw,16px) 22px}
-.sign h1{font-size:clamp(34px,6vw,54px);font-weight:800}
-.sign p{margin:4px 0 0;opacity:.9}
-.sbtn{background:#fff;color:#1659c7;border:0;border-radius:999px;padding:10px 18px;font-weight:800;min-height:44px}
+.sign h1{margin:0;line-height:0}
+.logo img{width:clamp(210px,30vw,320px);height:auto;display:block}
+.sign p{margin:10px 0 0;opacity:.92}
+.sbtn{background:#fff;color:#14532d;border:0;border-radius:999px;padding:10px 18px;font-weight:800;min-height:44px}
 </style>
 <header class="front">
   <div class="awn" aria-hidden="true"></div>
   <div class="sign">
     <div>
-      <h1>Srinikha's Mart</h1>
+      <h1 class="logo"><img src="assets/logo-white.svg" alt="Srinikha's Mart" width="300" height="117"></h1>
       <p>Fresh groceries, fair prices. Pick, pay by UPI, done.</p>
     </div>
     <button class="sbtn" id="openSet">Shop settings</button>
@@ -49,14 +50,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mango);outline-
 </header>
 
 <style>
-.sale{position:relative;overflow:hidden;background:linear-gradient(100deg,#b5121b,#e63946);color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(10px,3vw,28px);padding:12px max(4vw,16px)}
+.sale{position:relative;overflow:hidden;background:var(--deep);color:#fff;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:clamp(10px,3vw,28px);padding:12px max(4vw,16px)}
 .sale[hidden]{display:none}
 .sale .girl{width:clamp(84px,14vw,124px);height:auto;display:block;position:relative;z-index:1}
 .sale .txt{position:relative;z-index:1}
 .sale h2{font-size:clamp(22px,3.6vw,36px);font-weight:800}
 .sale p{margin:4px 0 0;font-weight:600}
-.live{display:inline-flex;align-items:center;gap:6px;background:#ffd166;color:#7a0d12;border-radius:999px;padding:3px 12px;font-weight:800;font-size:14px;margin-bottom:6px}
-.live i{width:9px;height:9px;border-radius:50%;background:#2a9d4b;animation:blink 1.2s infinite}
+.live{display:inline-flex;align-items:center;gap:6px;background:var(--lime);color:#0f2a1a;border-radius:999px;padding:3px 12px;font-weight:800;font-size:14px;margin-bottom:6px}
+.live i{width:9px;height:9px;border-radius:50%;background:#14532d;animation:blink 1.2s infinite}
 .x{position:relative;z-index:1;align-self:start;width:44px;height:44px;border-radius:50%;border:2px solid rgb(255 255 255/.7);background:rgb(0 0 0/.15);color:#fff;font-size:22px;font-weight:800;line-height:1}
 .x:hover{background:rgb(0 0 0/.3)}
 .snow{position:absolute;inset:0;pointer-events:none;z-index:0}
@@ -67,10 +68,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mango);outline-
 @keyframes blink{50%{opacity:.3}}
 .sale{grid-template-areas:"girl txt cpn x"}
 .sale .girl{grid-area:girl}.sale .txt{grid-area:txt}.x{grid-area:x}
-.cpn{grid-area:cpn;position:relative;z-index:1;background:#fff8d6;color:#7a0d12;border:3px dashed #7a0d12;border-radius:14px;padding:10px 16px;text-align:center;box-shadow:0 0 0 4px #ffd166;max-width:300px}
+.cpn{grid-area:cpn;position:relative;z-index:1;background:#fff;color:#14532d;border:3px dashed #14532d;border-radius:14px;padding:10px 16px;text-align:center;box-shadow:0 0 0 4px var(--lime);max-width:300px}
 .cpn b{display:block;font-family:"Baloo 2",sans-serif;font-size:clamp(22px,3vw,30px);line-height:1.05}
 .cpn span{display:block;font-weight:700;font-size:15px}
-.cpn code{display:inline-block;margin-top:6px;background:#7a0d12;color:#ffd166;font:800 22px/1.2 "Baloo 2",sans-serif;letter-spacing:.12em;padding:2px 14px;border-radius:8px}
+.cpn code{display:inline-block;margin-top:6px;background:#14532d;color:var(--lime);font:800 22px/1.2 "Baloo 2",sans-serif;letter-spacing:.12em;padding:2px 14px;border-radius:8px}
 @media(max-width:820px){.sale{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"girl txt x" "cpn cpn cpn"}.cpn{max-width:none}}
 @media(max-width:520px){.sale p{font-size:14px}}
 </style>
@@ -78,14 +79,14 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mango);outline-
   <div class="snow" id="snow" aria-hidden="true"></div>
   <svg class="girl" viewBox="0 0 120 160" role="img" aria-label="Cartoon girl in a Santa hat waving">
     <ellipse cx="60" cy="154" rx="34" ry="5" fill="#000" opacity=".2"/>
-    <path d="M30 160 Q30 112 60 108 Q90 112 90 160Z" fill="#1b7f4a"/>
+    <path d="M30 160 Q30 112 60 108 Q90 112 90 160Z" fill="#ffffff"/>
     <path d="M60 108 Q90 112 90 160 L60 160Z" fill="#000" opacity=".12"/>
-    <path d="M44 112 L60 128 L76 112" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
-    <g class="arm"><path d="M80 118 Q98 104 100 84" stroke="#1b7f4a" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="100" cy="80" r="7" fill="#b97a50"/></g>
-    <path d="M38 118 Q26 134 34 150" stroke="#1b7f4a" stroke-width="12" stroke-linecap="round" fill="none"/>
+    <path d="M44 112 L60 128 L76 112" fill="none" stroke="#a3e635" stroke-width="5" stroke-linecap="round"/>
+    <g class="arm"><path d="M80 118 Q98 104 100 84" stroke="#ffffff" stroke-width="12" stroke-linecap="round" fill="none"/><circle cx="100" cy="80" r="7" fill="#b97a50"/></g>
+    <path d="M38 118 Q26 134 34 150" stroke="#ffffff" stroke-width="12" stroke-linecap="round" fill="none"/>
     <path d="M30 70 Q22 100 32 118" stroke="#2b1a12" stroke-width="9" stroke-linecap="round" fill="none"/>
     <path d="M90 70 Q98 100 88 118" stroke="#2b1a12" stroke-width="9" stroke-linecap="round" fill="none"/>
-    <circle cx="32" cy="120" r="5" fill="#e63946"/><circle cx="88" cy="120" r="5" fill="#e63946"/>
+    <circle cx="32" cy="120" r="5" fill="#a3e635"/><circle cx="88" cy="120" r="5" fill="#a3e635"/>
     <rect x="53" y="94" width="14" height="16" rx="5" fill="#a86b45"/>
     <circle cx="60" cy="72" r="30" fill="#c68a5e"/>
     <path d="M60 72 m0 -30 a30 30 0 0 1 0 60Z" fill="#000" opacity=".06"/>
@@ -105,7 +106,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mango);outline-
     <h2>Christmas and New Year Sale</h2>
     <p>Festive shopping at Srinikha's Mart. Fill your basket and pay by UPI.</p>
   </div>
-  <div class="cpn" role="note" aria-label="Science Exhibition offer"><b>Extra 10% off</b><span>for the Science Exhibition</span><span>Use code <code>DPSS</code></span></div>
+  <div class="cpn" role="note" aria-label="Science Exhibition offer"><b>Extra ₹10 off</b><span>for the Science Exhibition</span><span>Use code <code>DPSS</code></span></div>
   <button class="x" id="saleX" aria-label="Close sale banner">×</button>
 </section>
 
@@ -113,21 +114,21 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mango);outline-
 .wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;padding:22px max(4vw,16px) 40px;max-width:1300px;margin:0 auto}
 .tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
 .chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;min-height:44px}
-.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+.chip[aria-pressed=true]{background:var(--brand);border-color:var(--brand);color:#fff}
 #q{flex:1 1 200px;font-size:16px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
 .note{font-size:13px;color:var(--soft);margin:0 0 12px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
-.ic{height:104px;background:var(--blue2);border-radius:12px;display:grid;place-items:center;overflow:hidden}
+.ic{height:104px;background:var(--tint);border-radius:12px;display:grid;place-items:center;overflow:hidden}
 .ic img{width:96px;height:96px;display:block}
 .ic svg{width:100%;height:96px}
 .item h3{font-size:18px;font-weight:600}
 .unit{font-size:13px;color:var(--soft)}
 .row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
 .price{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:20px}
-.add{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:800;min-height:40px}
-.qty{display:flex;align-items:center;gap:4px;background:var(--blue2);border-radius:10px;padding:3px}
-.qty button{width:36px;height:36px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:800;font-size:18px}
+.add{background:var(--brand);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:800;min-height:40px}
+.qty{display:flex;align-items:center;gap:4px;background:var(--tint);border-radius:10px;padding:3px}
+.qty button{width:36px;height:36px;border:0;border-radius:8px;background:var(--brand);color:#fff;font-weight:800;font-size:18px}
 .qty span{min-width:22px;text-align:center;font-weight:800}
 .empty{padding:30px;text-align:center;color:var(--soft)}
 @media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
@@ -141,25 +142,25 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mango);outline-
   </section>
 
 <style>
-.cart{position:sticky;top:16px;align-self:start;background:var(--card);border:2px solid var(--blue);border-radius:18px;overflow:hidden}
-.cart h2{background:var(--blue);color:#fff;font-size:26px;padding:12px 18px}
+.cart{position:sticky;top:16px;align-self:start;background:var(--card);border:2px solid var(--brand);border-radius:18px;overflow:hidden}
+.cart h2{background:var(--brand);color:#fff;font-size:26px;padding:12px 18px}
 .lines{max-height:48vh;overflow:auto;padding:6px 18px}
 .ln{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
 .ln small{display:block;color:var(--soft)}
 .tot{padding:14px 18px;border-top:2px solid var(--line)}
 .tot .r{display:flex;justify-content:space-between;gap:10px}
 .tot .big{font-size:34px;font-weight:800}
-.go{width:100%;margin-top:12px;background:var(--tom);color:#fff;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:18px;min-height:52px}
+.go{width:100%;margin-top:12px;background:var(--lime);color:#0f2a1a;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:18px;min-height:52px}
 .go:disabled{opacity:.45;cursor:not-allowed}
 .clr{width:100%;margin-top:8px;background:none;border:0;color:var(--soft);text-decoration:underline;min-height:40px}
 .promo{display:flex;gap:8px;margin-bottom:6px}
 .promo input{flex:1;font-size:16px;padding:9px 12px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);text-transform:uppercase;min-height:44px}
-.promo button{border:0;border-radius:10px;background:var(--blue);color:#fff;font-weight:800;padding:0 16px;min-height:44px}
+.promo button{border:0;border-radius:10px;background:var(--brand);color:#fff;font-weight:800;padding:0 16px;min-height:44px}
 .pmsg{font-size:14px;min-height:1.3em;margin-bottom:4px;font-weight:700}
-.pmsg.ok{color:var(--green)}.pmsg.bad{color:var(--tom)}
+.pmsg.good{color:var(--green)}.pmsg.bad{color:var(--tom)}
 .sub{color:var(--soft);font-size:15px}.disc{color:var(--green);font-weight:800}
 .bar{display:none}
-@media(max-width:860px){.cart{position:static}.bar{display:flex;position:sticky;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:12px;background:var(--blue);color:#fff;padding:10px max(4vw,16px)}.bar .big{font-size:26px}.bar button{background:var(--tom);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:800;min-height:44px}}
+@media(max-width:860px){.cart{position:static}.bar{display:flex;position:sticky;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:12px;background:var(--brand);color:#fff;padding:10px max(4vw,16px)}.bar .big{font-size:26px}.bar button{background:var(--lime);color:#0f2a1a;border:0;border-radius:12px;padding:10px 18px;font-weight:800;min-height:44px}}
 </style>
   <aside class="cart" id="cartBox" aria-label="Cart">
     <h2>Your basket</h2>
@@ -168,7 +169,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mango);outline-
       <form class="promo" id="promoF"><input id="promo" placeholder="Offer code" aria-label="Offer code" autocomplete="off"><button type="submit">Apply</button></form>
       <div class="pmsg" id="pmsg"></div>
       <div class="r sub" id="subRow"><span>Subtotal</span><span class="nw" id="sub">₹0</span></div>
-      <div class="r sub disc" id="discRow"><span>DPSS offer (10% off)</span><span class="nw" id="disc">−₹0</span></div>
+      <div class="r sub disc" id="discRow"><span>DPSS offer (₹10 off)</span><span class="nw" id="disc">−₹0</span></div>
       <div class="r"><span id="cnt">0 items</span><span class="big nw" id="total">₹0</span></div>
       <button class="go" id="checkout">Checkout and pay</button>
       <button class="clr" id="clear">Empty basket</button>
@@ -183,7 +184,10 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--mango);outline-
 .dlg{background:var(--card);color:var(--ink);border-radius:20px;width:min(720px,100%);overflow:hidden;box-shadow:0 20px 50px rgb(0 0 0/.3)}
 .dlg .awn{height:26px;background-size:auto}
 .dlg .awn::after{display:none}
-.dhead{padding:18px 22px 6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.dlg{position:relative}
+.dx{position:absolute;top:36px;right:14px;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;font-weight:800;line-height:1}
+.dx:hover{background:var(--tint)}
+.dhead{padding:18px 70px 6px 22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .dhead h2{font-size:30px;font-weight:800}
 .meta{color:var(--soft);font-size:14px}
 .dbody{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px;padding:10px 22px 22px}
@@ -193,7 +197,7 @@ th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
 th{font-size:13px;color:var(--soft);font-weight:700}
 td.n,th.n{text-align:right;white-space:nowrap}
 tfoot .sub td{font-size:16px;padding-top:4px}tfoot td{border:0;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:24px;padding-top:12px}
-.pay{background:var(--blue2);border-radius:16px;padding:16px;text-align:center}
+.pay{background:var(--tint);border-radius:16px;padding:16px;text-align:center}
 #qr{background:#fff;padding:10px;border-radius:12px;display:inline-block;line-height:0}
 #qr img,#qr canvas{width:210px!important;height:210px!important}
 .pay .big{font-size:30px;font-weight:800;margin-top:8px}
@@ -205,8 +209,8 @@ tfoot .sub td{font-size:16px;padding-top:4px}tfoot td{border:0;font-family:"Balo
 .acts{display:flex;flex-wrap:wrap;gap:10px;padding:0 22px 22px}
 .acts button{flex:1 1 200px;border:0;border-radius:12px;padding:12px;font-weight:800;min-height:48px}
 .ok{background:var(--green);color:#fff}
-.back{background:var(--blue2);color:var(--ink)}
-.save{background:var(--blue);color:#fff;width:100%;border:0;border-radius:10px;padding:10px;font-weight:800;min-height:44px}
+.back{background:var(--tint);color:var(--ink)}
+.save{background:var(--brand);color:#fff;width:100%;border:0;border-radius:10px;padding:10px;font-weight:800;min-height:44px}
 .thanks{padding:30px 22px;text-align:center}
 .thanks h2{font-size:38px;color:var(--green)}
 </style>
@@ -274,7 +278,7 @@ const shape=(k,c)=>{
   box:`<rect x="20" y="22" width="40" height="46" rx="3" fill="${c}"/><rect x="40" y="22" width="20" height="46" fill="#000" opacity=".1"/><path d="M20 22 L28 14 L68 14 L60 22Z" fill="${c}"/><path d="M20 22 L28 14 L68 14 L60 22Z" fill="#fff" opacity=".35"/><path d="M60 22 L68 14 L68 60 L60 68Z" fill="#000" opacity=".22"/><rect x="25" y="36" width="30" height="12" rx="2" fill="#fff" opacity=".85"/>`,
   bottle:`<rect x="34" y="8" width="12" height="8" rx="2" fill="#333"/><path d="M34 16 L46 16 L46 22 Q58 26 58 36 L58 66 Q58 70 54 70 L26 70 Q22 70 22 66 L22 36 Q22 26 34 22Z" fill="${c}"/><path d="M40 16 L46 16 L46 22 Q58 26 58 36 L58 66 Q58 70 54 70 L40 70Z" fill="#000" opacity=".12"/><rect x="26" y="40" width="28" height="16" rx="2" fill="#fff" opacity=".85"/><rect x="25" y="28" width="4" height="34" rx="2" fill="#fff" opacity=".4"/>`,
   bar:`<path d="M12 44 L40 30 L68 40 L40 56Z" fill="#fff" opacity=".4"/><path d="M12 44 L40 56 L40 66 L12 54Z" fill="${c}"/><path d="M40 56 L68 40 L68 50 L40 66Z" fill="${c}"/><path d="M40 56 L68 40 L68 50 L40 66Z" fill="#000" opacity=".2"/><path d="M12 44 L40 30 L68 40 L40 56Z" fill="${c}" opacity=".8"/>`,
-  tub:`<path d="M20 30 L60 30 L56 68 L24 68Z" fill="${c}" stroke="#9db4d6" stroke-width="2"/><path d="M40 30 L60 30 L56 68 L40 68Z" fill="#000" opacity=".08"/><rect x="18" y="24" width="44" height="8" rx="3" fill="#1659c7"/><rect x="28" y="42" width="24" height="12" rx="2" fill="#1659c7" opacity=".85"/>`,
+  tub:`<path d="M20 30 L60 30 L56 68 L24 68Z" fill="${c}" stroke="#9db4d6" stroke-width="2"/><path d="M40 30 L60 30 L56 68 L40 68Z" fill="#000" opacity=".08"/><rect x="18" y="24" width="44" height="8" rx="3" fill="#14532d"/><rect x="28" y="42" width="24" height="12" rx="2" fill="#14532d" opacity=".85"/>`,
   fruit:`<circle cx="30" cy="52" r="15" fill="${c}"/><circle cx="50" cy="52" r="15" fill="${c}"/><circle cx="40" cy="38" r="15" fill="${c}"/><circle cx="40" cy="38" r="15" fill="#fff" opacity=".12"/><circle cx="50" cy="52" r="15" fill="#000" opacity=".12"/><path d="M40 23 Q42 16 48 15" stroke="#2d6a4f" stroke-width="3" fill="none"/><circle cx="34" cy="33" r="4" fill="#fff" opacity=".55"/>`
  };
  return `<svg viewBox="0 0 80 80" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${sh}${S[k]}</svg>`;
@@ -283,9 +287,9 @@ const shape=(k,c)=>{
 const $=id=>document.getElementById(id);
 const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
 const subtotal=()=>Object.entries(cart).reduce((s,[id,n])=>s+(P.find(p=>p.id===id)?.price||0)*n,0);
-const PROMOS={DPSS:{label:"DPSS offer (10% off)",pct:10}};
+const PROMOS={DPSS:{label:"DPSS offer (₹10 off)",flat:10}};
 let promo=store.get("promo","");
-const discount=()=>promo&&PROMOS[promo]?Math.round(subtotal()*PROMOS[promo].pct)/100:0;
+const discount=()=>promo&&PROMOS[promo]?Math.min(PROMOS[promo].flat,subtotal()):0;
 const total=()=>Math.round((subtotal()-discount())*100)/100;
 const slugOf=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
 document.addEventListener("error",e=>{const im=e.target;if(im.tagName!=="IMG"||!im.parentNode?.classList?.contains("ic"))return;const p=P.find(x=>x.id===im.parentNode.dataset.id);if(p)im.parentNode.innerHTML=shape(p.kind,p.col)},true);
@@ -305,7 +309,7 @@ function renderCart(){
  $("checkout").disabled=!c;$("bgo").disabled=!c;
 }
 function render(){renderGrid();renderCart();store.set("cart2",cart);store.set("promo",promo)}
-function promoMsg(t,ok){const m=$("pmsg");m.textContent=t;m.className="pmsg "+(ok?"ok":"bad")}
+function promoMsg(t,ok){const m=$("pmsg");m.textContent=t;m.className="pmsg "+(ok?"good":"bad")}
 function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];render()}
 
 document.body.addEventListener("click",e=>{
@@ -316,15 +320,15 @@ document.body.addEventListener("click",e=>{
 $("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();renderGrid()});
 $("clear").onclick=()=>{cart={};render()};
 $("promoF").addEventListener("submit",e=>{e.preventDefault();const c=$("promo").value.trim().toUpperCase();
- if(!c){promo="";promoMsg("",1)}else if(PROMOS[c]){promo=c;promoMsg("Code DPSS applied: 10% off your basket.",1)}else{promo="";promoMsg("That code isn't valid. Try DPSS.",0)}
+ if(!c){promo="";promoMsg("",1)}else if(PROMOS[c]){promo=c;promoMsg("Code DPSS applied: ₹10 off your bill.",1)}else{promo="";promoMsg("That code isn't valid. Try DPSS.",0)}
  render()});
-if(promo){$("promo").value=promo;promoMsg("Code DPSS applied: 10% off your basket.",1)}
+if(promo){$("promo").value=promo;promoMsg("Code DPSS applied: ₹10 off your bill.",1)}
 $("checkout").onclick=$("bgo").onclick=()=>openBill();
 $("openSet").onclick=()=>openSettings();
 $("ov").addEventListener("click",e=>{if(e.target.id==="ov")close()});
 document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
 function close(){$("ov").classList.remove("on")}
-function show(html){$("dContent").innerHTML=html;$("ov").classList.add("on");$("ov").scrollTop=0}
+function show(html){$("dContent").innerHTML=html+'<button class="dx" id="dx" aria-label="Close">×</button>';$("dx").onclick=close;$("ov").classList.add("on");$("ov").scrollTop=0}
 
 const validVpa=v=>/^[\w.\-]{2,}@[A-Za-z][A-Za-z0-9]{1,}$/.test(v);
 const setFields=()=>`<label class="fld">Your PhonePe UPI ID<input id="fVpa" autocomplete="off" placeholder="e.g. 98xxxxxxxx@ybl" value="${esc(cfg.vpa)}"></label><label class="fld">Name shown to payer<input id="fName" value="${esc(cfg.name)}"></label><div class="err" id="fErr"></div><button class="save" id="fSave">Save</button>`;

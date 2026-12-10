@@ -8,6 +8,7 @@ A mini grocery store website made for a Grade IV school exhibition. Shoppers pic
 |---|---|
 | `index.html` | The website |
 | `products.xlsx` | The product list. The website reads it every time the page loads. |
+| `assets/logo.svg` | The Srinikha's Mart leaf wordmark logo, on dark green. `logo-white.svg` (transparent, used in the website header) and `logo-on-white.svg` are the other versions. |
 
 ## Changing products or prices
 
@@ -39,6 +40,10 @@ When you push a new `products.xlsx`, the **Product icon agent** workflow (`.gith
 Until its icon arrives, a new product shows a plain packet shape. You can also run the agent by hand from the **Actions** tab (**Product icon agent → Run workflow**).
 
 **One-time setup:** add your Anthropic API key as a repository secret named `ANTHROPIC_API_KEY` (**Settings → Secrets and variables → Actions → New repository secret**). Each run uses a small amount of API credit, and only when new products need icons.
+
+## Offer code
+
+Code **DPSS** (Science Exhibition) takes a flat ₹10 off the bill, and never more than the bill itself. To change it, edit `PROMOS` in `index.html`.
 
 ## Setting the UPI ID
 
