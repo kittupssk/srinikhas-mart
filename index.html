@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srinikha's Mart</title>
+<meta name="claude:search" content="A friendly mini grocery store web page for a school project. Shoppers browse illustrated grocery items by category, add them to a cart with plus and minus buttons, and see the bill total. At checkout it shows an itemised bill and a UPI payment QR code with the total amount, which can be scanned with PhonePe, Google Pay or any UPI app. Blue and white striped shop-awning look, like a kirana store or supermarket billing counter.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday shop, cheerful but tidy: a child's project that works for real
+   IDEA a neighbourhood kirana / mini mart with a striped awning and a billing counter
+   PICTURE the awning-and-signboard storefront on top, then the shelf of drawn products as the working grid
+   COLOUR white shelf ground, awning blue #1659c7 with white stripes, mango #ffb703 for prices, tomato #e63946 accent
+   TYPE Baloo 2 for the sign and totals, Nunito for text
+   LAYOUT laptop: shelf grid left, sticky cart right; phone: shelf, cart below, sticky total bar at bottom */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1626);--ink:light-dark(#10213f,#eef3fb);--soft:light-dark(#5a6a85,#a9b6cc);--blue:#1659c7;--blue2:light-dark(#e8f0fd,#16284a);--card:light-dark(#ffffff,#13213a);--line:light-dark(#dbe4f2,#26375a);--mango:#ffb703;--tom:#e63946;--green:light-dark(#0f8a4b,#3ccf83)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;letter-spacing:-.01em;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--mango);outline-offset:2px}
+.nw{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.front{background:var(--blue);color:#fff;position:relative}
+.awn{height:46px;background:repeating-linear-gradient(90deg,#fff 0 40px,#1659c7 40px 80px);position:relative}
+.awn::after{content:"";position:absolute;left:0;right:0;bottom:-18px;height:18px;background:radial-gradient(circle at 20px 0,#fff 19px,transparent 20px) 0 0/80px 18px repeat-x,radial-gradient(circle at 60px 0,#1659c7 19px,transparent 20px) 0 0/80px 18px repeat-x}
+.sign{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:14px;padding:34px max(4vw,16px) 22px}
+.sign h1{font-size:clamp(34px,6vw,54px);font-weight:800}
+.sign p{margin:4px 0 0;opacity:.9}
+.sbtn{background:#fff;color:#1659c7;border:0;border-radius:999px;padding:10px 18px;font-weight:800;min-height:44px}
+</style>
+<header class="front">
+  <div class="awn" aria-hidden="true"></div>
+  <div class="sign">
+    <div>
+      <h1>Srinikha's Mart</h1>
+      <p>Fresh groceries, fair prices. Pick, pay by UPI, done.</p>
+    </div>
+    <button class="sbtn" id="openSet">Shop settings</button>
+  </div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) 360px;gap:28px;padding:22px max(4vw,16px) 40px;max-width:1300px;margin:0 auto}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:16px}
+.chip{border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;font-weight:700;min-height:44px}
+.chip[aria-pressed=true]{background:var(--blue);border-color:var(--blue);color:#fff}
+#q{flex:1 1 200px;font-size:16px;padding:10px 14px;border:2px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);min-height:44px}
+.note{font-size:13px;color:var(--soft);margin:0 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
+.item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
+.item svg{width:100%;height:96px;background:var(--blue2);border-radius:12px}
+.item h3{font-size:18px;font-weight:600}
+.unit{font-size:13px;color:var(--soft)}
+.row{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
+.price{font-family:"Baloo 2",sans-serif;font-weight:800;font-size:20px}
+.add{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:8px 14px;font-weight:800;min-height:40px}
+.qty{display:flex;align-items:center;gap:4px;background:var(--blue2);border-radius:10px;padding:3px}
+.qty button{width:36px;height:36px;border:0;border-radius:8px;background:var(--blue);color:#fff;font-weight:800;font-size:18px}
+.qty span{min-width:22px;text-align:center;font-weight:800}
+.empty{padding:30px;text-align:center;color:var(--soft)}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}}
+</style>
+<main class="wrap">
+  <section aria-label="Products">
+    <div class="tools" id="cats"></div>
+    <div class="tools"><input id="q" type="search" placeholder="Search products" aria-label="Search products"></div>
+    <p class="note" id="src">Loading products…</p>
+    <div class="grid" id="grid"></div>
+  </section>
+
+<style>
+.cart{position:sticky;top:16px;align-self:start;background:var(--card);border:2px solid var(--blue);border-radius:18px;overflow:hidden}
+.cart h2{background:var(--blue);color:#fff;font-size:26px;padding:12px 18px}
+.lines{max-height:48vh;overflow:auto;padding:6px 18px}
+.ln{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line)}
+.ln small{display:block;color:var(--soft)}
+.tot{padding:14px 18px;border-top:2px solid var(--line)}
+.tot .r{display:flex;justify-content:space-between;gap:10px}
+.tot .big{font-size:34px;font-weight:800}
+.go{width:100%;margin-top:12px;background:var(--tom);color:#fff;border:0;border-radius:14px;padding:14px;font-weight:800;font-size:18px;min-height:52px}
+.go:disabled{opacity:.45;cursor:not-allowed}
+.clr{width:100%;margin-top:8px;background:none;border:0;color:var(--soft);text-decoration:underline;min-height:40px}
+.bar{display:none}
+@media(max-width:860px){.cart{position:static}.bar{display:flex;position:sticky;bottom:0;z-index:5;justify-content:space-between;align-items:center;gap:12px;background:var(--blue);color:#fff;padding:10px max(4vw,16px)}.bar .big{font-size:26px}.bar button{background:var(--tom);color:#fff;border:0;border-radius:12px;padding:10px 18px;font-weight:800;min-height:44px}}
+</style>
+  <aside class="cart" id="cartBox" aria-label="Cart">
+    <h2>Your basket</h2>
+    <div class="lines" id="lines"></div>
+    <div class="tot">
+      <div class="r"><span id="cnt">0 items</span><span class="big nw" id="total">₹0</span></div>
+      <button class="go" id="checkout">Checkout and pay</button>
+      <button class="clr" id="clear">Empty basket</button>
+    </div>
+  </aside>
+</main>
+<div class="bar" id="bar"><div><div id="bcnt">0 items</div><div class="big nw" id="btot">₹0</div></div><button id="bgo">Checkout</button></div>
+
+<style>
+.ov{position:fixed;inset:0;background:rgb(5 12 30/.6);display:none;align-items:flex-start;justify-content:center;padding:20px 12px;overflow:auto;z-index:20}
+.ov.on{display:flex}
+.dlg{background:var(--card);color:var(--ink);border-radius:20px;width:min(720px,100%);overflow:hidden;box-shadow:0 20px 50px rgb(0 0 0/.3)}
+.dlg .awn{height:26px;background-size:auto}
+.dlg .awn::after{display:none}
+.dhead{padding:18px 22px 6px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+.dhead h2{font-size:30px;font-weight:800}
+.meta{color:var(--soft);font-size:14px}
+.dbody{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:22px;padding:10px 22px 22px}
+@media(max-width:620px){.dbody{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--soft);font-weight:700}
+td.n,th.n{text-align:right;white-space:nowrap}
+tfoot td{border:0;font-family:"Baloo 2",sans-serif;font-weight:800;font-size:24px;padding-top:12px}
+.pay{background:var(--blue2);border-radius:16px;padding:16px;text-align:center}
+#qr{background:#fff;padding:10px;border-radius:12px;display:inline-block;line-height:0}
+#qr img,#qr canvas{width:210px!important;height:210px!important}
+.pay .big{font-size:30px;font-weight:800;margin-top:8px}
+.pay p{margin:6px 0;font-size:14px}
+.vpa{font-weight:800;overflow-wrap:anywhere}
+.fld{display:block;text-align:left;margin:10px 0;font-size:14px;font-weight:700}
+.fld input{display:block;width:100%;margin-top:4px;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink)}
+.err{color:var(--tom);font-size:14px;min-height:1.2em;margin:4px 0}
+.acts{display:flex;flex-wrap:wrap;gap:10px;padding:0 22px 22px}
+.acts button{flex:1 1 200px;border:0;border-radius:12px;padding:12px;font-weight:800;min-height:48px}
+.ok{background:var(--green);color:#fff}
+.back{background:var(--blue2);color:var(--ink)}
+.save{background:var(--blue);color:#fff;width:100%;border:0;border-radius:10px;padding:10px;font-weight:800;min-height:44px}
+.thanks{padding:30px 22px;text-align:center}
+.thanks h2{font-size:38px;color:var(--green)}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dTitle">
+  <div class="dlg">
+    <div class="awn" aria-hidden="true"></div>
+    <div id="dContent"></div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script>
+{
+const SHAPES=["sack","packet","box","bottle","bar","tub","fruit"];
+const FALLBACK=[
+ ["Sona Masoori Rice","1 kg","Grains & dals",70,"sack","#e9d8a6"],
+ ["Toor Dal","1 kg","Grains & dals",160,"packet","#f4a261"],
+ ["Moong Dal","500 g","Grains & dals",70,"packet","#8ac926"],
+ ["Kabuli Chana","500 g","Grains & dals",65,"packet","#d4a373"],
+ ["Wheat Atta","1 kg","Grains & dals",55,"sack","#f2cc8f"],
+ ["Sugar","1 kg","Grains & dals",48,"packet","#90e0ef"],
+ ["Potato Chips","52 g","Snacks",20,"packet","#ffd166"],
+ ["Cream Biscuits","120 g","Snacks",30,"box","#ef476f"],
+ ["Namkeen Mixture","200 g","Snacks",50,"packet","#f77f00"],
+ ["Chocolate Bar","50 g","Snacks",40,"bar","#7f4f24"],
+ ["Instant Noodles","70 g","Snacks",14,"packet","#fcbf49"],
+ ["Toned Milk","500 ml","Dairy & drinks",30,"packet","#4cc9f0"],
+ ["Curd","400 g","Dairy & drinks",35,"tub","#ffffff"],
+ ["Butter","100 g","Dairy & drinks",58,"box","#ffe066"],
+ ["Orange Juice","1 L","Dairy & drinks",110,"bottle","#fb8500"],
+ ["Tea Powder","250 g","Dairy & drinks",140,"box","#2a9d8f"],
+ ["Bath Soap","100 g","Personal care",40,"bar","#b5179e"],
+ ["Toothpaste","150 g","Personal care",55,"box","#e63946"],
+ ["Shampoo","180 ml","Personal care",120,"bottle","#7209b7"],
+ ["Hand Wash","200 ml","Personal care",99,"bottle","#06d6a0"],
+ ["Dish Wash Bar","200 g","Household",10,"bar","#80ed99"],
+ ["Detergent Powder","1 kg","Household",120,"packet","#4361ee"],
+ ["Floor Cleaner","500 ml","Household",105,"bottle","#3a86ff"],
+ ["Bananas","1 dozen","Fruits & veggies",60,"fruit","#ffd60a"],
+ ["Apples","1 kg","Fruits & veggies",180,"fruit","#d62828"],
+ ["Tomatoes","1 kg","Fruits & veggies",30,"fruit","#ef233c"],
+ ["Onions","1 kg","Fruits & veggies",40,"fruit","#9d4edd"]
+].map(p=>mk(p[0],p[1],p[2],p[3],p[4],p[5]));
+let P=FALLBACK,CATS=[];
+function mk(name,unit,cat,price,kind,col){
+ name=String(name??"").trim();
+ kind=String(kind??"").trim().toLowerCase();col=String(col??"").trim();
+ return {id:name.toLowerCase(),name,unit:String(unit??"").trim(),cat:String(cat??"").trim()||"Others",price:Math.round(parseFloat(String(price).replace(/[^\d.]/g,""))*100)/100,
+  kind:SHAPES.includes(kind)?kind:"packet",col:/^#[0-9a-f]{3,8}$/i.test(col)||/^[a-z]{3,20}$/i.test(col)?col:"#8ecae6"};
+}
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rs=n=>"₹"+n.toLocaleString("en-IN");
+const store={get(k,d){try{const v=localStorage.getItem("smart_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("smart_"+k,JSON.stringify(v))}catch(e){}}};
+let cart=store.get("cart2",{"sona masoori rice":1,"toor dal":1,"potato chips":2,"toned milk":2,"bananas":1});
+let cfg=store.get("cfg",{vpa:"",name:"Srinikha's Mart"});
+let billNo=store.get("bill",1);
+let cat="All",q="";
+
+const shape=(k,c)=>{
+ const sh='<ellipse cx="40" cy="72" rx="24" ry="4" fill="#000" opacity=".15"/>';
+ const S={
+  sack:`<path d="M22 26 Q20 18 28 16 L52 16 Q60 18 58 26 L62 66 Q62 70 58 70 L22 70 Q18 70 18 66Z" fill="${c}"/><path d="M40 16 L52 16 Q60 18 58 26 L62 66 Q62 70 58 70 L40 70Z" fill="#000" opacity=".1"/><path d="M26 16 Q40 24 54 16" stroke="#7a5c2e" stroke-width="2" fill="none"/><rect x="28" y="38" width="24" height="16" rx="3" fill="#fff" opacity=".85"/>`,
+  packet:`<path d="M24 14 L56 14 L58 68 L22 68Z" fill="${c}"/><path d="M40 14 L56 14 L58 68 L40 68Z" fill="#000" opacity=".1"/><path d="M24 14 L56 14 L56 20 L24 20Z" fill="#fff" opacity=".45"/><circle cx="40" cy="44" r="9" fill="#fff" opacity=".85"/>`,
+  box:`<rect x="20" y="22" width="40" height="46" rx="3" fill="${c}"/><rect x="40" y="22" width="20" height="46" fill="#000" opacity=".1"/><path d="M20 22 L28 14 L68 14 L60 22Z" fill="${c}"/><path d="M20 22 L28 14 L68 14 L60 22Z" fill="#fff" opacity=".35"/><path d="M60 22 L68 14 L68 60 L60 68Z" fill="#000" opacity=".22"/><rect x="25" y="36" width="30" height="12" rx="2" fill="#fff" opacity=".85"/>`,
+  bottle:`<rect x="34" y="8" width="12" height="8" rx="2" fill="#333"/><path d="M34 16 L46 16 L46 22 Q58 26 58 36 L58 66 Q58 70 54 70 L26 70 Q22 70 22 66 L22 36 Q22 26 34 22Z" fill="${c}"/><path d="M40 16 L46 16 L46 22 Q58 26 58 36 L58 66 Q58 70 54 70 L40 70Z" fill="#000" opacity=".12"/><rect x="26" y="40" width="28" height="16" rx="2" fill="#fff" opacity=".85"/><rect x="25" y="28" width="4" height="34" rx="2" fill="#fff" opacity=".4"/>`,
+  bar:`<path d="M12 44 L40 30 L68 40 L40 56Z" fill="#fff" opacity=".4"/><path d="M12 44 L40 56 L40 66 L12 54Z" fill="${c}"/><path d="M40 56 L68 40 L68 50 L40 66Z" fill="${c}"/><path d="M40 56 L68 40 L68 50 L40 66Z" fill="#000" opacity=".2"/><path d="M12 44 L40 30 L68 40 L40 56Z" fill="${c}" opacity=".8"/>`,
+  tub:`<path d="M20 30 L60 30 L56 68 L24 68Z" fill="${c}" stroke="#9db4d6" stroke-width="2"/><path d="M40 30 L60 30 L56 68 L40 68Z" fill="#000" opacity=".08"/><rect x="18" y="24" width="44" height="8" rx="3" fill="#1659c7"/><rect x="28" y="42" width="24" height="12" rx="2" fill="#1659c7" opacity=".85"/>`,
+  fruit:`<circle cx="30" cy="52" r="15" fill="${c}"/><circle cx="50" cy="52" r="15" fill="${c}"/><circle cx="40" cy="38" r="15" fill="${c}"/><circle cx="40" cy="38" r="15" fill="#fff" opacity=".12"/><circle cx="50" cy="52" r="15" fill="#000" opacity=".12"/><path d="M40 23 Q42 16 48 15" stroke="#2d6a4f" stroke-width="3" fill="none"/><circle cx="34" cy="33" r="4" fill="#fff" opacity=".55"/>`
+ };
+ return `<svg viewBox="0 0 80 80" preserveAspectRatio="xMidYMid meet" aria-hidden="true">${sh}${S[k]}</svg>`;
+};
+
+const $=id=>document.getElementById(id);
+const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const total=()=>Object.entries(cart).reduce((s,[id,n])=>s+(P.find(p=>p.id===id)?.price||0)*n,0);
+const qtyCtl=p=>cart[p.id]?`<div class="qty"><button data-d="-1" data-id="${p.id}" aria-label="Remove one ${esc(p.name)}">−</button><span>${cart[p.id]}</span><button data-d="1" data-id="${p.id}" aria-label="Add one more ${esc(p.name)}">+</button></div>`:`<button class="add" data-d="1" data-id="${p.id}">Add</button>`;
+
+function renderCats(){$("cats").innerHTML=CATS.map(c=>`<button class="chip" aria-pressed="${c===cat}" data-c="${esc(c)}">${esc(c)}</button>`).join("")}
+function renderGrid(){
+ const list=P.filter(p=>(cat==="All"||p.cat===cat)&&p.name.toLowerCase().includes(q));
+ $("grid").innerHTML=list.length?list.map(p=>`<article class="item">${shape(p.kind,p.col)}<h3>${esc(p.name)}</h3><span class="unit">${esc(p.unit)}</span><div class="row"><span class="price nw">${rs(p.price)}</span>${qtyCtl(p)}</div></article>`).join(""):`<div class="empty">No products match “${esc(q)}”.</div>`;
+}
+function renderCart(){
+ const ids=Object.keys(cart);
+ $("lines").innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id);return `<div class="ln"><div><b>${esc(p.name)}</b><small>${esc(p.unit)} · ${rs(p.price)} each</small></div>${qtyCtl(p)}<b class="nw">${rs(p.price*cart[id])}</b></div>`}).join(""):`<div class="empty">Your basket is empty. Add something from the shelf.</div>`;
+ const c=count(),t=total(),lbl=c+(c===1?" item":" items");
+ $("cnt").textContent=lbl;$("bcnt").textContent=lbl;$("total").textContent=rs(t);$("btot").textContent=rs(t);
+ $("checkout").disabled=!c;$("bgo").disabled=!c;
+}
+function render(){renderGrid();renderCart();store.set("cart2",cart)}
+function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];render()}
+
+document.body.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;
+ if(b.dataset.id){change(b.dataset.id,+b.dataset.d);return}
+ if(b.dataset.c){cat=b.dataset.c;renderCats();renderGrid();return}
+});
+$("q").addEventListener("input",e=>{q=e.target.value.trim().toLowerCase();renderGrid()});
+$("clear").onclick=()=>{cart={};render()};
+$("checkout").onclick=$("bgo").onclick=()=>openBill();
+$("openSet").onclick=()=>openSettings();
+$("ov").addEventListener("click",e=>{if(e.target.id==="ov")close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+function close(){$("ov").classList.remove("on")}
+function show(html){$("dContent").innerHTML=html;$("ov").classList.add("on");$("ov").scrollTop=0}
+
+const validVpa=v=>/^[\w.\-]{2,}@[A-Za-z][A-Za-z0-9]{1,}$/.test(v);
+const setFields=()=>`<label class="fld">Your PhonePe UPI ID<input id="fVpa" autocomplete="off" placeholder="e.g. 98xxxxxxxx@ybl" value="${esc(cfg.vpa)}"></label><label class="fld">Name shown to payer<input id="fName" value="${esc(cfg.name)}"></label><div class="err" id="fErr"></div><button class="save" id="fSave">Save</button>`;
+function bindSave(after){$("fSave").onclick=()=>{const v=$("fVpa").value.trim(),n=$("fName").value.trim()||"Srinikha's Mart";if(!validVpa(v)){$("fErr").textContent="Enter a UPI ID like name@ybl or 98xxxxxxxx@ibl.";return}cfg={vpa:v,name:n};store.set("cfg",cfg);after()}}
+function openSettings(){show(`<div class="dhead"><h2 id="dTitle">Shop settings</h2></div><div style="padding:0 22px 22px">${setFields()}<p class="meta">Saved in this browser only. Find your UPI ID in PhonePe under Profile, then UPI ID.</p></div>`);bindSave(close)}
+
+function openBill(){
+ if(!count())return;
+ const t=total(),now=new Date();
+ const when=now.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})+", "+now.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});
+ const no="SM-"+String(billNo).padStart(4,"0");
+ const rows=Object.entries(cart).map(([id,n])=>{const p=P.find(x=>x.id===id);return `<tr><td>${esc(p.name)} <span class="meta">${esc(p.unit)}</span></td><td class="n">${n}</td><td class="n">${rs(p.price)}</td><td class="n">${rs(p.price*n)}</td></tr>`}).join("");
+ const pay=cfg.vpa?`<div id="qr" aria-label="UPI payment QR code"></div><div class="big nw">${rs(t)}</div><p>Scan with PhonePe, Google Pay, Paytm or any UPI app</p><p>Pay to <span class="vpa">${esc(cfg.vpa)}</span></p><button class="clr" id="edit">Change UPI ID</button>`:`<p><b>Add your UPI ID to show the payment QR code.</b></p>${setFields()}`;
+ show(`<div class="dhead"><h2 id="dTitle">${esc(cfg.name)}</h2><div class="meta">Bill ${no}<br>${when}</div></div>
+ <div class="dbody"><div><table><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>${rows}</tbody><tfoot><tr><td colspan="2">Total</td><td colspan="2" class="n">${rs(t)}</td></tr></tfoot></table></div>
+ <div class="pay">${pay}</div></div>
+ <div class="acts"><button class="back" id="back">Back to shop</button><button class="ok" id="paid" ${cfg.vpa?"":"disabled"}>Payment received</button></div>`);
+ $("back").onclick=close;
+ $("paid").onclick=()=>{billNo++;store.set("bill",billNo);cart={};render();show(`<div class="thanks"><h2 id="dTitle">Thank you!</h2><p>Bill ${no} paid: <b>${rs(t)}</b>. Please visit Srinikha's Mart again.</p><button class="save" id="next" style="max-width:260px">Start a new bill</button></div>`);$("next").onclick=close};
+ if(cfg.vpa){
+  $("edit").onclick=()=>{cfg.vpa="";openBill()};
+  const url=`upi://pay?pa=${cfg.vpa}&pn=${encodeURIComponent(cfg.name)}&am=${t.toFixed(2)}&cu=INR&tn=${encodeURIComponent("Bill "+no)}`;
+  try{new QRCode($("qr"),{text:url,width:420,height:420,correctLevel:QRCode.CorrectLevel.M})}catch(err){$("qr").textContent="QR code could not load. Check your internet connection."}
+ }else bindSave(openBill);
+}
+
+function setProducts(list,msg){
+ P=list;CATS=["All",...new Set(P.map(p=>p.cat))];if(!CATS.includes(cat))cat="All";
+ for(const id of Object.keys(cart))if(!P.some(p=>p.id===id))delete cart[id];
+ $("src").textContent=msg;renderCats();render();
+}
+async function load(){
+ try{
+  if(!window.XLSX)throw new Error("no reader");
+  const r=await fetch("products.xlsx?v="+Date.now(),{cache:"no-store"});
+  if(!r.ok)throw new Error("HTTP "+r.status);
+  const wb=XLSX.read(await r.arrayBuffer(),{type:"array"});
+  const ws=wb.Sheets["Products"]||wb.Sheets[wb.SheetNames[0]];
+  const rows=XLSX.utils.sheet_to_json(ws,{defval:""});
+  const g=(row,k)=>{const key=Object.keys(row).find(h=>h.trim().toLowerCase().startsWith(k));return key?row[key]:""};
+  const seen=new Set();
+  const list=rows.filter(r=>String(g(r,"in stock")).trim().toLowerCase()!=="no")
+   .map(r=>mk(g(r,"product"),g(r,"pack"),g(r,"category"),g(r,"price"),g(r,"picture"),g(r,"colour")||g(r,"color")))
+   .filter(p=>p.name&&isFinite(p.price)&&p.price>=0&&!seen.has(p.id)&&seen.add(p.id));
+  if(!list.length)throw new Error("no products in sheet");
+  setProducts(list,list.length+" products loaded from products.xlsx. Sample prices for the school exhibition.");
+ }catch(e){setProducts(FALLBACK,"Showing the built-in sample list (products.xlsx could not be read). Sample prices for the school exhibition.")}
+}
+setProducts(FALLBACK,"Loading products…");load();
+}
+</script>
+</body>
+</html>
