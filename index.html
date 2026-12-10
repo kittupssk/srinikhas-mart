@@ -9,8 +9,8 @@
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday shop, cheerful but tidy: a child's project that works for real
-   IDEA a neighbourhood kirana / mini mart with a striped awning and a billing counter
-   PICTURE the green-and-white awning with the leaf wordmark logo on top, then the shelf of drawn products as the working grid
+   IDEA a modern neighbourhood grocery app with a billing counter
+   PICTURE the green store header with the leaf wordmark logo on top, then the shelf of drawn products as the working grid
    COLOUR school-uniform dark green #14532d and white, lime #a3e635 accent, red only for errors
    TYPE Baloo 2 for the sign and totals, Nunito for text
    LAYOUT ticker, store header with search and basket, offer banner with family, perks, category tiles, product grid beside sticky basket, footer; phone stacks with a sticky total bar */
@@ -34,8 +34,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 .ticker b{color:var(--lime)}
 @keyframes tick{to{transform:translateX(-100%)}}
 .front{background:var(--brand);color:#fff;position:relative}
-.awn{height:34px;background:repeating-linear-gradient(90deg,#fff 0 40px,#14532d 40px 80px);position:relative}
-.awn::after{content:"";position:absolute;left:0;right:0;bottom:-14px;height:14px;background:radial-gradient(circle at 20px 0,#fff 19px,transparent 20px) 0 0/80px 14px repeat-x,radial-gradient(circle at 60px 0,#14532d 19px,transparent 20px) 0 0/80px 14px repeat-x}
 .nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;padding:26px max(4vw,16px) 18px;max-width:1300px;margin:0 auto}
 .nav h1{margin:0;line-height:0}
 .logo img{width:clamp(170px,20vw,236px);height:auto;display:block}
@@ -53,7 +51,6 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 </style>
 <div class="ticker" aria-label="Shop announcements"><div><span><b>Science Exhibition special:</b> ₹10 off every bill with code DPSS</span><span>Quality products at unbeatable prices</span><span>Fresh stock, handpicked every day</span><span>Pay in seconds with PhonePe, Google Pay or any UPI app</span><span><b>Science Exhibition special:</b> ₹10 off every bill with code DPSS</span></div></div>
 <header class="front">
-  <div class="awn" aria-hidden="true"></div>
   <div class="nav">
     <h1 class="logo"><img src="assets/logo-white.svg" alt="Srinikha's Mart" width="236" height="92"></h1>
     <div class="srch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search for rice, milk, chips…" aria-label="Search products"></div>
@@ -218,10 +215,9 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 .ov{position:fixed;inset:0;background:rgb(5 12 30/.6);display:none;align-items:flex-start;justify-content:center;padding:20px 12px;overflow:auto;z-index:20}
 .ov.on{display:flex}
 .dlg{background:var(--card);color:var(--ink);border-radius:20px;width:min(720px,100%);overflow:hidden;box-shadow:0 20px 50px rgb(0 0 0/.3)}
-.dlg .awn{height:26px;background-size:auto}
-.dlg .awn::after{display:none}
 .dlg{position:relative}
-.dx{position:absolute;top:36px;right:14px;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;font-weight:800;line-height:1}
+.dbar{height:6px;background:var(--lime)}
+.dx{position:absolute;top:16px;right:14px;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:var(--card);color:var(--ink);font-size:24px;font-weight:800;line-height:1}
 .dx:hover{background:var(--tint)}
 .dhead{padding:18px 70px 6px 22px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 .dhead h2{font-size:30px;font-weight:800}
@@ -252,7 +248,7 @@ tfoot .sub td{font-size:16px;padding-top:4px}tfoot td{border:0;font-family:"Balo
 </style>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dTitle">
   <div class="dlg">
-    <div class="awn" aria-hidden="true"></div>
+    <div class="dbar" aria-hidden="true"></div>
     <div id="dContent"></div>
   </div>
 </div>
