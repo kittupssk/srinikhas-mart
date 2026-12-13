@@ -1,0 +1,17 @@
+[
+{"id": "baby-romper", "name": "Baby romper", "price": 299, "size": "0–12 months", "sec": "Infants", "desc": "Soft cotton romper with easy snap buttons and a cheerful sun print. Gentle on baby's skin."},
+{"id": "baby-frock", "name": "Baby frock", "price": 449, "size": "6–24 months", "sec": "Infants", "desc": "Pink polka-dot cotton frock with a white hem, light and airy for everyday wear."},
+{"id": "toddler-tshirt", "name": "Toddler T-shirt", "price": 199, "size": "1–3 years", "sec": "Toddlers", "desc": "Bright orange smiley-print T-shirt in soft breathable cotton."},
+{"id": "toddler-shorts", "name": "Toddler shorts", "price": 179, "size": "1–3 years", "sec": "Toddlers", "desc": "Sky-blue shorts with a comfy elastic waist, perfect for play time."},
+{"id": "toddler-hoodie", "name": "Toddler hoodie", "price": 399, "size": "1–3 years", "sec": "Toddlers", "desc": "Cosy lime-green fleece hoodie with a front pocket for chilly mornings."},
+{"id": "boys-tshirt", "name": "Boys T-shirt", "price": 249, "size": "4–12 years", "sec": "Boys", "desc": "Blue cotton T-shirt with a picture print, great for school outings."},
+{"id": "boys-checked-shirt", "name": "Boys checked shirt", "price": 499, "size": "4–12 years", "sec": "Boys", "desc": "Red checked full-sleeve shirt with buttons, smart for parties."},
+{"id": "boys-jeans", "name": "Boys jeans", "price": 699, "size": "4–12 years", "sec": "Boys", "desc": "Stretchable dark-blue denim jeans with stitched pockets."},
+{"id": "girls-party-frock", "name": "Girls party frock", "price": 599, "size": "4–10 years", "sec": "Girls", "desc": "Purple party frock with golden stars and a bow at the waist."},
+{"id": "girls-skirt", "name": "Girls skirt", "price": 349, "size": "4–12 years", "sec": "Girls", "desc": "Pink pleated skirt with a golden button, twirls beautifully."},
+{"id": "mens-formal-shirt", "name": "Men's formal shirt", "price": 899, "size": "S–XXL", "sec": "Men", "desc": "Light-blue cotton office shirt with a crisp collar. Tie shown for styling."},
+{"id": "mens-kurta", "name": "Men's kurta", "price": 799, "size": "S–XXL", "sec": "Men", "desc": "Cream cotton kurta with wooden buttons, ideal for festivals and pujas."},
+{"id": "mens-trousers", "name": "Men's trousers", "price": 1099, "size": "30–40 waist", "sec": "Men", "desc": "Charcoal formal trousers with a comfortable straight fit."},
+{"id": "womens-kurti", "name": "Women's kurti", "price": 699, "size": "S–XXL", "sec": "Women", "desc": "Teal printed cotton kurti with a golden neckline and border."},
+{"id": "womens-anarkali", "name": "Women's anarkali", "price": 1499, "size": "S–XL", "sec": "Women", "desc": "Flowing purple anarkali dress with a golden border and waistband."}
+]

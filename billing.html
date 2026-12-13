@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srinikha's Mart billing counter</title>
+<meta name="claude:search" content="A cashier's billing counter screen for a school-exhibition grocery store. The cashier scans QR codes on printed product cut-outs with the device camera, each scan beeps and adds the item to the bill, then the screen totals it with an offer code and shows a UPI QR code for the customer to pay. Works like a supermarket point-of-sale (POS) till in dark green and white.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE a real shop till: calm, big numbers, nothing to misread while a queue waits
+   IDEA the supermarket point-of-sale screen with a barcode scanner window and a running bill
+   PICTURE the live camera scan window with a green target frame, beside the growing bill
+   COLOUR mint ground, school-uniform green #14532d, white panels, lime #a3e635 for the total and success, red only for errors
+   TYPE Baloo 2 for totals and headings, Nunito for lines
+   LAYOUT laptop: scanner left, bill right, total pinned at the bill's foot; phone: scanner on top, bill below */
+:root{color-scheme:light;--bg:#f3faf5;--ink:#0f2a1a;--soft:#4d6657;--brand:#14532d;--deep:#0f3d22;--lime:#a3e635;--line:#d5e6da;--tint:#e8f3ec;--red:#c81e2c;--green:#15803d}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.big{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+button{font:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.nw{white-space:nowrap}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--brand);color:#fff;padding:12px max(3vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top .l{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.top img{width:150px;height:auto;display:block}
+.top h1{font-size:26px;font-weight:800}
+.top .meta{font-weight:700;color:#d5ecdc;font-size:15px}
+.tbtn{background:transparent;color:#fff;border:2px solid rgb(255 255 255/.55);border-radius:999px;padding:8px 14px;font-weight:800;min-height:44px}
+</style>
+<header class="top">
+  <div class="l"><img src="assets/logo-white.svg" alt="Srinikha's Mart" width="150" height="58"><h1>Billing counter</h1></div>
+  <div class="l"><span class="meta" id="billMeta">Bill</span><button class="tbtn" id="setBtn">UPI settings</button></div>
+</header>
+
+<style>
+.wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);gap:18px;padding:18px max(3vw,16px);max-width:1400px;margin:0 auto}
+.panel{background:#fff;border:1px solid var(--line);border-radius:20px;padding:16px}
+.scan h2,.bill h2{font-size:24px;font-weight:800;margin-bottom:10px}
+.cam{position:relative;background:#0b2e19;border-radius:16px;overflow:hidden;aspect-ratio:4/3;display:grid;place-items:center}
+.cam video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.cam .frame{position:absolute;inset:18% 22%;border:4px solid var(--lime);border-radius:18px;box-shadow:0 0 0 999px rgb(0 0 0/.28)}
+.cam .laser{position:absolute;left:22%;right:22%;top:50%;height:3px;background:var(--lime);opacity:.85;animation:sweep 1.8s ease-in-out infinite}
+@keyframes sweep{0%,100%{top:22%}50%{top:78%}}
+.cam .idle{position:relative;z-index:1;color:#d5ecdc;text-align:center;padding:20px;font-weight:700}
+.cam.on .idle{display:none}
+.cam:not(.on) .frame,.cam:not(.on) .laser{display:none}
+.flash{position:absolute;inset:0;background:var(--lime);opacity:0;pointer-events:none}
+.flash.go{animation:fl .45s ease-out}
+@keyframes fl{0%{opacity:.55}100%{opacity:0}}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:800;min-height:46px}
+.pri{background:var(--brand);color:#fff}
+.sec{background:var(--tint);color:var(--ink)}
+.ctl select{font-size:16px;padding:10px;border:2px solid var(--line);border-radius:12px;background:#fff;min-height:46px;flex:1 1 180px}
+.toast{margin-top:12px;border-radius:12px;padding:10px 14px;font-weight:800;min-height:48px;display:flex;align-items:center;gap:10px;background:var(--tint)}
+.toast.ok{background:#ecfccb;color:#14532d}
+.toast.bad{background:#fee2e2;color:var(--red)}
+.toast img{width:40px;height:40px;object-fit:contain}
+.man{margin-top:14px}
+.man label{font-weight:800;font-size:15px}
+.man input{display:block;width:100%;margin-top:6px;font-size:16px;padding:11px 14px;border:2px solid var(--line);border-radius:12px}
+.hits{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.hit{display:flex;align-items:center;gap:6px;border:2px solid var(--line);background:#fff;border-radius:999px;padding:4px 12px 4px 6px;font-weight:700;font-size:14px;min-height:40px}
+.hit img{width:28px;height:28px;object-fit:contain}
+</style>
+<main class="wrap">
+  <section class="panel scan" aria-label="Scanner">
+    <h2>Scan products</h2>
+    <div class="cam" id="cam">
+      <video id="vid" playsinline muted></video>
+      <div class="frame"></div><div class="laser"></div><div class="flash" id="flash"></div>
+      <p class="idle" id="idle">Press <b>Start scanner</b>, then hold each product's QR code inside the green box.</p>
+    </div>
+    <div class="ctl">
+      <button class="btn pri" id="startBtn">Start scanner</button>
+      <select id="camSel" aria-label="Choose camera" hidden></select>
+    </div>
+    <div class="toast" id="toast" role="status" aria-live="polite">Waiting for the first scan.</div>
+    <div class="man">
+      <label for="find">No QR? Add by name</label>
+      <input id="find" type="search" placeholder="Type a product, e.g. kurta or rice" autocomplete="off">
+      <div class="hits" id="hits"></div>
+    </div>
+  </section>
+
+<style>
+.bill{display:flex;flex-direction:column}
+.lines{flex:1;overflow:auto;max-height:52vh;border-top:1px solid var(--line)}
+.ln{display:grid;grid-template-columns:44px minmax(0,1fr) auto auto;gap:10px;align-items:center;padding:9px 2px;border-bottom:1px dashed var(--line)}
+.ln img{width:44px;height:44px;object-fit:contain;background:var(--tint);border-radius:10px;padding:3px}
+.ln b{display:block;line-height:1.2}
+.ln small{color:var(--soft)}
+.ln.new{animation:nw 1s ease-out}
+@keyframes nw{0%{background:#ecfccb}100%{background:transparent}}
+.qty{display:flex;align-items:center;gap:4px;background:var(--tint);border-radius:10px;padding:3px}
+.qty button{width:36px;height:36px;border:0;border-radius:8px;background:var(--brand);color:#fff;font-weight:800;font-size:18px}
+.qty span{min-width:22px;text-align:center;font-weight:800}
+.amt{font-weight:800;text-align:right;min-width:72px}
+.empty{color:var(--soft);text-align:center;padding:36px 10px}
+.sum{margin-top:12px;display:grid;gap:6px}
+.sum .r{display:flex;justify-content:space-between;gap:10px;font-weight:700}
+.sum .r.d{color:var(--green)}
+.sum [hidden]{display:none}
+.offer{display:flex;align-items:center;gap:10px;font-weight:800;background:var(--tint);border-radius:12px;padding:10px 12px;cursor:pointer}
+.offer input{width:22px;height:22px;accent-color:#14532d}
+.tot{display:flex;justify-content:space-between;align-items:center;gap:12px;background:var(--brand);color:#fff;border-radius:16px;padding:12px 18px;margin-top:6px}
+.tot .big{font-size:clamp(40px,6vw,58px);font-weight:800;color:var(--lime)}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}
+.acts .btn{flex:1 1 160px}
+.pay{background:var(--lime);color:#0f2a1a;font-size:18px}
+.pay:disabled{opacity:.45;cursor:not-allowed}
+@media(max-width:860px){.wrap{grid-template-columns:minmax(0,1fr)}.lines{max-height:none}}
+</style>
+  <section class="panel bill" aria-label="Bill">
+    <h2>Bill</h2>
+    <div class="lines" id="lines"></div>
+    <div class="sum">
+      <div class="r"><span id="cnt">0 items</span><span class="nw" id="sub">₹0</span></div>
+      <label class="offer"><input type="checkbox" id="dpss"> Science Exhibition offer: code DPSS, ₹10 off</label>
+      <div class="r d" id="discRow" hidden><span>DPSS offer</span><span class="nw" id="disc">−₹10</span></div>
+      <div class="tot"><span class="big" style="color:#fff;font-size:28px">Total</span><span class="big nw" id="total">₹0</span></div>
+    </div>
+    <div class="acts">
+      <button class="btn sec" id="clearBtn">Clear bill</button>
+      <button class="btn pay" id="payBtn">Take payment</button>
+    </div>
+  </section>
+</main>
+
+<style>
+.ov{position:fixed;inset:0;background:rgb(5 20 12/.6);display:none;align-items:flex-start;justify-content:center;padding:20px 12px;overflow:auto;z-index:20}
+.ov.on{display:flex}
+.dlg{position:relative;background:#fff;border-radius:20px;width:min(760px,100%);overflow:hidden}
+.dbar{height:6px;background:var(--lime)}
+.dx{position:absolute;top:16px;right:14px;width:44px;height:44px;border-radius:50%;border:2px solid var(--line);background:#fff;font-size:24px;font-weight:800;line-height:1}
+.dh{padding:18px 70px 6px 22px}
+.dh h2{font-size:30px;font-weight:800}
+.dh p{margin:4px 0 0;color:var(--soft);font-size:14px}
+.db{display:grid;grid-template-columns:minmax(0,1fr) 280px;gap:22px;padding:10px 22px 22px}
+@media(max-width:640px){.db{grid-template-columns:minmax(0,1fr)}}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th,td{padding:7px 4px;border-bottom:1px solid var(--line);text-align:left}
+th{font-size:13px;color:var(--soft)}
+td.n,th.n{text-align:right;white-space:nowrap}
+tfoot td{border:0;font-weight:800}
+tfoot tr:last-child td{font-family:"Baloo 2",sans-serif;font-size:26px}
+.qrbox{background:var(--tint);border-radius:16px;padding:16px;text-align:center}
+#qr{background:#fff;padding:10px;border-radius:12px;display:inline-block;line-height:0}
+#qr img,#qr canvas{width:220px!important;height:220px!important}
+.qrbox .big{font-size:34px;font-weight:800;margin-top:8px}
+.qrbox p{margin:6px 0;font-size:14px}
+.fld{display:block;text-align:left;margin:10px 0;font-size:14px;font-weight:800}
+.fld input{display:block;width:100%;margin-top:4px;font-size:16px;padding:10px;border:2px solid var(--line);border-radius:10px}
+.err{color:var(--red);font-size:14px;min-height:1.2em}
+.dacts{display:flex;gap:10px;flex-wrap:wrap;padding:0 22px 22px}
+.dacts .btn{flex:1 1 200px}
+.thanks{padding:34px 22px;text-align:center}
+.thanks h2{font-size:40px;color:var(--green)}
+</style>
+<div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="dlg"><div class="dbar"></div><div id="dc"></div><button class="dx" id="dx" aria-label="Close">×</button></div></div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script>
+{
+const $=id=>document.getElementById(id);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const rs=n=>"₹"+Number(n).toLocaleString("en-IN",{maximumFractionDigits:2});
+const slugOf=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+const store={get(k,d){try{const v=localStorage.getItem("smart_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("smart_"+k,JSON.stringify(v))}catch(e){}}};
+let CAT={};                       // id -> {id,name,price,img,unit}
+let bill=store.get("counter_bill",[]);   // [{id,qty}]
+let dpss=store.get("counter_dpss",false);
+let cfg=store.get("cfg",{vpa:"",name:"Srinikha's Mart"});
+let lastNew="",ready=false;
+const live=()=>bill.filter(l=>CAT[l.id]);
+
+/* ---------- catalogue: apparel + groceries ---------- */
+async function loadCatalogue(){
+  try{
+    const a=await (await fetch("assets/apparel.json",{cache:"no-store"})).json();
+    a.forEach(p=>CAT[p.id]={id:p.id,name:p.name,price:p.price,unit:p.size,img:`assets/apparel/${p.id}.svg`});
+  }catch(e){}
+  try{
+    const r=await fetch("products.xlsx?v="+Date.now(),{cache:"no-store"});
+    const wb=XLSX.read(await r.arrayBuffer(),{type:"array"});
+    const ws=wb.Sheets["Products"]||wb.Sheets[wb.SheetNames[0]];
+    XLSX.utils.sheet_to_json(ws,{defval:""}).forEach(row=>{
+      const g=k=>{const key=Object.keys(row).find(h=>h.trim().toLowerCase().startsWith(k));return key?row[key]:""};
+      const name=String(g("product")).trim(),price=parseFloat(String(g("price")).replace(/[^\d.]/g,""));
+      if(!name||!isFinite(price)||String(g("in stock")).trim().toLowerCase()==="no")return;
+      const id=slugOf(name);
+      if(!CAT[id])CAT[id]={id,name,price,unit:String(g("pack")).trim(),img:`icons/${id}.svg`};
+    });
+  }catch(e){}
+  bill=bill.filter(l=>CAT[l.id]);ready=true;
+  render();
+}
+
+/* ---------- bill ---------- */
+const subtotal=()=>live().reduce((s,l)=>s+CAT[l.id].price*l.qty,0);
+const discount=()=>dpss?Math.min(10,subtotal()):0;
+const total=()=>Math.round((subtotal()-discount())*100)/100;
+const count=()=>live().reduce((s,l)=>s+l.qty,0);
+function add(id,q=1){
+  const l=bill.find(x=>x.id===id);
+  if(l)l.qty+=q;else bill.push({id,qty:q});
+  bill=bill.filter(x=>x.qty>0);lastNew=id;render();
+}
+function render(){
+  $("lines").innerHTML=!ready&&bill.length?`<div class="empty">Loading products…</div>`:live().length?live().map(l=>{const p=CAT[l.id];return `<div class="ln${l.id===lastNew?" new":""}"><img src="${esc(p.img)}" alt=""><div><b>${esc(p.name)}</b><small>${esc(p.unit||"")} · ${rs(p.price)} each</small></div><div class="qty"><button data-id="${esc(l.id)}" data-d="-1" aria-label="One less ${esc(p.name)}">−</button><span>${l.qty}</span><button data-id="${esc(l.id)}" data-d="1" aria-label="One more ${esc(p.name)}">+</button></div><div class="amt nw">${rs(p.price*l.qty)}</div></div>`}).join(""):`<div class="empty">No items yet. Scan a product's QR code to start the bill.</div>`;
+  lastNew="";
+  const c=count();
+  $("cnt").textContent=c+(c===1?" item":" items")+", subtotal";
+  $("sub").textContent=rs(subtotal());
+  $("dpss").checked=dpss;$("discRow").hidden=!discount();$("disc").textContent="−"+rs(discount());
+  $("total").textContent=rs(total());
+  $("payBtn").disabled=!c;
+  $("billMeta").textContent="Bill SM-"+String(store.get("bill",1)).padStart(4,"0");
+  if(ready){store.set("counter_bill",bill);store.set("counter_dpss",dpss)}
+}
+$("lines").addEventListener("click",e=>{const b=e.target.closest("button[data-id]");if(b)add(b.dataset.id,+b.dataset.d)});
+$("dpss").onchange=e=>{dpss=e.target.checked;render()};
+$("clearBtn").onclick=()=>{bill=[];dpss=false;render();say("Bill cleared. Ready for the next customer.")};
+
+/* ---------- feedback ---------- */
+let actx=null;
+function beep(ok){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type="square";o.frequency.value=ok?1250:300;g.gain.value=.08;o.connect(g);g.connect(actx.destination);o.start();o.stop(actx.currentTime+(ok?.12:.3))}catch(e){}}
+function say(t,kind,img){const el=$("toast");el.className="toast"+(kind?" "+kind:"");el.innerHTML=(img?`<img src="${esc(img)}" alt="">`:"")+"<span></span>";el.lastChild.textContent=t}
+
+/* ---------- reading a QR ---------- */
+function idFrom(text){
+  const t=String(text).trim();
+  let m=t.match(/#([a-z0-9-]+)\s*$/i)||t.match(/[?&]item=([a-z0-9-]+)/i)||t.match(/^item:([a-z0-9-]+)$/i);
+  const id=m?m[1].toLowerCase():slugOf(t);
+  return CAT[id]?id:null;
+}
+let lastCode="",lastAt=0;
+function onCode(text){
+  const now=Date.now();
+  // the same tag held in view keeps counting as one; take it away for a moment to scan it again
+  if(text===lastCode&&now-lastAt<1500){lastAt=now;return}
+  lastCode=text;lastAt=now;
+  const id=idFrom(text);
+  if(!id){beep(false);say("That QR code isn't a Srinikha's Mart product.","bad");return}
+  add(id);beep(true);
+  const p=CAT[id];say(`Added ${p.name}, ${rs(p.price)}`,"ok",p.img);
+  const f=$("flash");f.classList.remove("go");void f.offsetWidth;f.classList.add("go");
+}
+
+/* ---------- camera ---------- */
+let stream=null,detector=null,canvas=document.createElement("canvas"),ctx=canvas.getContext("2d",{willReadFrequently:true}),busy=false,timer=0;
+async function listCams(){
+  try{const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==="videoinput");
+    const sel=$("camSel");sel.hidden=ds.length<2;
+    sel.innerHTML=ds.map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||"Camera "+(i+1))}</option>`).join("");
+    const cur=stream&&stream.getVideoTracks()[0].getSettings().deviceId;if(cur)sel.value=cur;}catch(e){}
+}
+async function start(deviceId){
+  stop();
+  if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say("This browser can't use the camera. Use Chrome or Safari, or add items by name.","bad");return}
+  try{
+    stream=await navigator.mediaDevices.getUserMedia({video:deviceId?{deviceId:{exact:deviceId},width:{ideal:1280}}:{facingMode:{ideal:"environment"},width:{ideal:1280}},audio:false});
+  }catch(e){say("Camera permission was blocked. Allow the camera in the browser's address bar, then press Start scanner again.","bad");return}
+  const v=$("vid");v.srcObject=stream;await v.play().catch(()=>{});
+  $("cam").classList.add("on");$("startBtn").textContent="Stop scanner";
+  if("BarcodeDetector" in window){try{const f=await BarcodeDetector.getSupportedFormats();if(f.includes("qr_code"))detector=new BarcodeDetector({formats:["qr_code"]})}catch(e){detector=null}}
+  say("Scanner ready. Hold a QR code inside the green box.");
+  listCams();tick();
+}
+function stop(){clearTimeout(timer);if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}$("cam").classList.remove("on");$("startBtn").textContent="Start scanner"}
+async function tick(){
+  if(!stream)return;
+  const v=$("vid");
+  if(!busy&&v.readyState>=2&&v.videoWidth){
+    busy=true;
+    try{
+      if(detector){const r=await detector.detect(v);if(r.length)onCode(r[0].rawValue)}
+      else if(window.jsQR){
+        const w=640,h=Math.round(640*v.videoHeight/v.videoWidth);canvas.width=w;canvas.height=h;ctx.drawImage(v,0,0,w,h);
+        const c=jsQR(ctx.getImageData(0,0,w,h).data,w,h,{inversionAttempts:"dontInvert"});if(c&&c.data)onCode(c.data);
+      }
+    }catch(e){}
+    busy=false;
+  }
+  timer=setTimeout(tick,120);
+}
+$("startBtn").onclick=()=>{beep.prime=1;try{actx=actx||new (window.AudioContext||window.webkitAudioContext)()}catch(e){}stream?stop():start()};
+$("camSel").onchange=e=>start(e.target.value);
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stop()});
+
+/* ---------- add by name ---------- */
+$("find").addEventListener("input",e=>{
+  const q=e.target.value.trim().toLowerCase();
+  $("hits").innerHTML=q?Object.values(CAT).filter(p=>p.name.toLowerCase().includes(q)).slice(0,8).map(p=>`<button class="hit" data-add="${esc(p.id)}"><img src="${esc(p.img)}" alt="">${esc(p.name)} · ${rs(p.price)}</button>`).join("")||"<span class='empty' style='padding:6px'>No match.</span>":"";
+});
+$("hits").addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;add(b.dataset.add);beep(true);const p=CAT[b.dataset.add];say(`Added ${p.name}, ${rs(p.price)}`,"ok",p.img)});
+
+/* ---------- dialogs: settings, payment ---------- */
+function show(h){$("dc").innerHTML=h;$("ov").classList.add("on")}
+function close(){$("ov").classList.remove("on")}
+$("dx").onclick=close;$("ov").addEventListener("click",e=>{if(e.target.id==="ov")close()});
+document.addEventListener("keydown",e=>{if(e.key==="Escape")close()});
+const validVpa=v=>/^[\w.\-]{2,}@[A-Za-z][A-Za-z0-9]{1,}$/.test(v);
+const fields=()=>`<label class="fld">Shop's PhonePe UPI ID<input id="fV" autocomplete="off" placeholder="e.g. 98xxxxxxxx@ybl" value="${esc(cfg.vpa)}"></label><label class="fld">Name shown to the payer<input id="fN" value="${esc(cfg.name)}"></label><div class="err" id="fE"></div><button class="btn pri" id="fS" style="width:100%">Save</button>`;
+function bindSave(after){$("fS").onclick=()=>{const v=$("fV").value.trim(),n=$("fN").value.trim()||"Srinikha's Mart";if(!validVpa(v)){$("fE").textContent="Enter a UPI ID like name@ybl.";return}cfg={vpa:v,name:n};store.set("cfg",cfg);after()}}
+$("setBtn").onclick=()=>{show(`<div class="dh"><h2 id="dTitle">UPI settings</h2><p>Saved on this device only, and shared with the shop's website on the same device.</p></div><div style="padding:0 22px 22px">${fields()}</div>`);bindSave(close)};
+$("payBtn").onclick=()=>{
+  if(!count())return;
+  const no="SM-"+String(store.get("bill",1)).padStart(4,"0"),t=total(),d=new Date();
+  const when=d.toLocaleDateString("en-IN",{day:"numeric",month:"short",year:"numeric"})+", "+d.toLocaleTimeString("en-IN",{hour:"numeric",minute:"2-digit"});
+  const rows=live().map(l=>{const p=CAT[l.id];return `<tr><td>${esc(p.name)}</td><td class="n">${l.qty}</td><td class="n">${rs(p.price)}</td><td class="n">${rs(p.price*l.qty)}</td></tr>`}).join("");
+  const foot=(discount()?`<tr><td colspan="2">Subtotal</td><td colspan="2" class="n">${rs(subtotal())}</td></tr><tr><td colspan="2" style="color:#15803d">DPSS offer</td><td colspan="2" class="n" style="color:#15803d">−${rs(discount())}</td></tr>`:"")+`<tr><td colspan="2">Total</td><td colspan="2" class="n">${rs(t)}</td></tr>`;
+  const pay=cfg.vpa?`<div id="qr"></div><div class="big nw">${rs(t)}</div><p>Customer scans with PhonePe, Google Pay or any UPI app</p><p>Pay to <b>${esc(cfg.vpa)}</b></p>`:`<p><b>Add the shop's UPI ID to show the payment QR.</b></p>${fields()}`;
+  show(`<div class="dh"><h2 id="dTitle">${esc(cfg.name)}</h2><p>Bill ${no} · ${when}</p></div><div class="db"><div><table><thead><tr><th>Item</th><th class="n">Qty</th><th class="n">Rate</th><th class="n">Amount</th></tr></thead><tbody>${rows}</tbody><tfoot>${foot}</tfoot></table></div><div class="qrbox">${pay}</div></div><div class="dacts"><button class="btn sec" id="back">Back to bill</button><button class="btn pay" id="paid" ${cfg.vpa?"":"disabled"}>Payment received</button></div>`);
+  $("back").onclick=close;
+  if(cfg.vpa){try{new QRCode($("qr"),{text:`upi://pay?pa=${cfg.vpa}&pn=${encodeURIComponent(cfg.name)}&am=${t.toFixed(2)}&cu=INR&tn=${encodeURIComponent("Bill "+no)}`,width:440,height:440,correctLevel:QRCode.CorrectLevel.M})}catch(e){$("qr").textContent="QR code could not load. Check the internet connection."}}
+  else bindSave(()=>$("payBtn").onclick());
+  $("paid").onclick=()=>{store.set("bill",store.get("bill",1)+1);bill=[];dpss=false;render();say("Payment received. Ready for the next customer.","ok");show(`<div class="thanks"><h2 id="dTitle">Thank you!</h2><p>Bill ${no} paid: <b>${rs(t)}</b>. Please visit Srinikha's Mart again.</p><button class="btn pri" id="nx">Next customer</button></div>`);$("nx").onclick=close};
+};
+
+render();loadCatalogue();
+}
+</script>
+</body>
+</html>
