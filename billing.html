@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Srinikha's Mart billing counter</title>
 <meta name="claude:search" content="A cashier's billing counter screen for a school-exhibition grocery store. The cashier scans QR codes on printed product cut-outs with the device camera, each scan beeps and adds the item to the bill, then the screen totals it with an offer code and shows a UPI QR code for the customer to pay. Works like a supermarket point-of-sale (POS) till in dark green and white.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="vendor/fonts.css" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="assets/app-icon-192.png">
+<link rel="apple-touch-icon" href="assets/app-icon-192.png">
 <style>
 /* VOICE a real shop till: calm, big numbers, nothing to misread while a queue waits
    IDEA the supermarket point-of-sale screen with a barcode scanner window and a running bill
@@ -36,7 +39,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 </style>
 <header class="top">
   <div class="l"><img src="assets/logo-white.svg" alt="Srinikha's Mart" width="150" height="58"><h1>Billing counter</h1></div>
-  <div class="l"><span class="meta" id="billMeta">Bill</span><button class="tbtn" id="setBtn">UPI settings</button></div>
+  <div class="l"><span class="meta" id="net" title="Offline status"></span><span class="meta" id="billMeta">Bill</span><button class="tbtn" id="setBtn">UPI settings</button></div>
 </header>
 
 <style>
@@ -166,9 +169,9 @@ tfoot tr:last-child td{font-family:"Baloo 2",sans-serif;font-size:26px}
 </style>
 <div class="ov" id="ov" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="dlg"><div class="dbar"></div><div id="dc"></div><button class="dx" id="dx" aria-label="Close">×</button></div></div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/jsqr@1.4.0/dist/jsQR.js"></script>
+<script src="vendor/qrcode.min.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
+<script src="vendor/jsQR.js"></script>
 <script>
 {
 const $=id=>document.getElementById(id);
@@ -328,7 +331,11 @@ $("payBtn").onclick=()=>{
 };
 
 render();loadCatalogue();
+function net(){const el=$("net");el.textContent=navigator.onLine?(navigator.serviceWorker&&navigator.serviceWorker.controller?"● Offline ready":"● Online"):"● No internet: working offline";el.style.color=navigator.onLine?"#a3e635":"#ffd166"}
+addEventListener("online",net);addEventListener("offline",net);net();
+if(navigator.serviceWorker)navigator.serviceWorker.ready.then(()=>setTimeout(net,500));
 }
 </script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>

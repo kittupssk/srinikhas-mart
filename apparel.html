@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Srinikha's Mart apparel</title>
 <meta name="claude:search" content="Product detail page for the apparel section of a school-exhibition grocery store, opened by scanning a QR code on a printed clothing cut-out. Shows the garment picture on a hanger, its name, price, size and a short description, plus a list of all clothes for infants, toddlers, boys, girls, men and women in dark green and white.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="vendor/fonts.css" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="assets/app-icon-192.png">
+<link rel="apple-touch-icon" href="assets/app-icon-192.png">
 <style>
 /* VOICE everyday shop tag: friendly, quick to read on a phone after a scan
    IDEA the swing tag on a garment in a clothes shop
@@ -75,5 +78,6 @@ addEventListener("hashchange",show);
 fetch("assets/apparel.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{P=d;show()}).catch(()=>{document.getElementById("prod").textContent="Could not load the product list. Please check your internet connection and try again."});
 }
 </script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>

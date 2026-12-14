@@ -5,8 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Srinikha's Mart</title>
 <meta name="claude:search" content="A friendly online grocery store for a school Science Exhibition project, styled like a real e-commerce site in dark green and white. Shoppers search, browse category tiles, add illustrated products with tags like Bestseller and Fresh to a basket, apply an exhibition offer code for a flat ₹10 off, and pay by scanning a UPI QR code with PhonePe or Google Pay. A pop-up with an animated anime-style girl in a green hoodie announces the exhibition offer. Includes a scrolling offer ticker, a banner with an animated cartoon family of four shopping with a trolley, and a footer, like a supermarket or kirana delivery app.">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="vendor/fonts.css" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="assets/app-icon-192.png">
+<link rel="apple-touch-icon" href="assets/app-icon-192.png">
 <style>
 /* VOICE everyday shop, cheerful but tidy: a child's project that works for real
    IDEA a modern neighbourhood grocery app with a billing counter
@@ -265,8 +268,8 @@ tfoot .sub td{font-size:16px;padding-top:4px}tfoot td{border:0;font-family:"Balo
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<script src="vendor/qrcode.min.js"></script>
+<script src="vendor/xlsx.full.min.js"></script>
 <script>
 {
 const SHAPES=["sack","packet","box","bottle","bar","tub","fruit"];
@@ -434,5 +437,6 @@ $("goCart").onclick=()=>$("cartBox").scrollIntoView({behavior:"smooth",block:"st
 setProducts(FALLBACK,"Loading products…");load();
 }
 </script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
 </body>
 </html>
