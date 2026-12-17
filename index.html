@@ -138,7 +138,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:14px}
 .item{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:12px;display:flex;flex-direction:column;gap:6px}
 .ic{height:104px;background:var(--tint);border-radius:12px;display:grid;place-items:center;overflow:hidden}
-.ic img{width:96px;height:96px;display:block}
+.ic img{width:96px;height:96px;display:block;object-fit:contain}
 .ic svg{width:100%;height:96px}
 .item h3{font-size:18px;font-weight:600}
 .unit{font-size:13px;color:var(--soft)}
@@ -303,11 +303,11 @@ const FALLBACK=[
  ["Onions","1 kg","Fruits & veggies",40,"fruit","#9d4edd"]
 ].map(p=>mk(p[0],p[1],p[2],p[3],p[4],p[5],{"Toor Dal":"Bestseller","Potato Chips":"Bestseller","Bananas":"Fresh","Tomatoes":"Fresh","Toned Milk":"Fresh","Chocolate Bar":"Kids' pick","Detergent Powder":"Value pick"}[p[0]]||""));
 let P=FALLBACK,CATS=[];
-function mk(name,unit,cat,price,kind,col,tag){
+function mk(name,unit,cat,price,kind,col,tag,img){
  name=String(name??"").trim();
  kind=String(kind??"").trim().toLowerCase();col=String(col??"").trim();
  return {id:name.toLowerCase(),name,unit:String(unit??"").trim(),cat:String(cat??"").trim()||"Others",price:Math.round(parseFloat(String(price).replace(/[^\d.]/g,""))*100)/100,
-  tag:String(tag??"").trim().slice(0,18),kind:SHAPES.includes(kind)?kind:"packet",col:/^#[0-9a-f]{3,8}$/i.test(col)||/^[a-z]{3,20}$/i.test(col)?col:"#8ecae6"};
+  tag:String(tag??"").trim().slice(0,18),img:/^[\w./-]+\.(png|jpe?g|webp|svg)$/i.test(String(img??"").trim())?String(img).trim():"",kind:SHAPES.includes(kind)?kind:"packet",col:/^#[0-9a-f]{3,8}$/i.test(col)||/^[a-z]{3,20}$/i.test(col)?col:"#8ecae6"};
 }
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rs=n=>"₹"+n.toLocaleString("en-IN",{maximumFractionDigits:2});
@@ -338,16 +338,17 @@ const PROMOS={DPSS:{label:"DPSS offer (₹10 off)",flat:10}};
 let promo=store.get("promo","");
 const discount=()=>promo&&PROMOS[promo]?Math.min(PROMOS[promo].flat,subtotal()):0;
 const total=()=>Math.round((subtotal()-discount())*100)/100;
+const pic=p=>p.img||`icons/${slugOf(p.name)}.svg`;
 const slugOf=n=>n.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
 document.addEventListener("error",e=>{const im=e.target;if(im.tagName!=="IMG"||!im.parentNode?.classList?.contains("ic"))return;const p=P.find(x=>x.id===im.parentNode.dataset.id);if(p)im.parentNode.innerHTML=shape(p.kind,p.col)},true);
 const qtyCtl=p=>cart[p.id]?`<div class="qty"><button data-d="-1" data-id="${p.id}" aria-label="Remove one ${esc(p.name)}">−</button><span>${cart[p.id]}</span><button data-d="1" data-id="${p.id}" aria-label="Add one more ${esc(p.name)}">+</button></div>`:`<button class="add" data-d="1" data-id="${p.id}">Add</button>`;
 
 const ALLIC='<svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 4h2l2.4 11h11l2-8H6.2"/><circle cx="9" cy="19.5" r="1.5"/><circle cx="17" cy="19.5" r="1.5"/></svg>';
-function renderCats(){$("cats").innerHTML=CATS.map(c=>{const p=P.find(x=>x.cat===c);const im=c==="All"||!p?ALLIC:`<img src="icons/${slugOf(p.name)}.svg" alt="" width="54" height="54">`;return `<button class="cat" aria-pressed="${c===cat}" data-c="${esc(c)}"><span class="ci">${im}</span>${esc(c==="All"?"All products":c)}</button>`}).join("")}
+function renderCats(){$("cats").innerHTML=CATS.map(c=>{const p=P.find(x=>x.cat===c);const im=c==="All"||!p?ALLIC:`<img src="${esc(pic(p))}" alt="" width="54" height="54">`;return `<button class="cat" aria-pressed="${c===cat}" data-c="${esc(c)}"><span class="ci">${im}</span>${esc(c==="All"?"All products":c)}</button>`}).join("")}
 function renderGrid(){
  const list=P.filter(p=>(cat==="All"||p.cat===cat)&&p.name.toLowerCase().includes(q));
  $("gridTitle").textContent=(q?"Results":cat==="All"?"All products":cat)+" ("+list.length+")";
- $("grid").innerHTML=list.length?list.map(p=>`<article class="item">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}<div class="ic" data-id="${esc(p.id)}"><img src="icons/${slugOf(p.name)}.svg" alt="" loading="lazy" width="96" height="96"></div><h3>${esc(p.name)}</h3><span class="unit">${esc(p.unit)}</span><div class="row"><span class="price nw">${rs(p.price)}</span>${qtyCtl(p)}</div></article>`).join(""):`<div class="empty">No products match “${esc(q)}”.</div>`;
+ $("grid").innerHTML=list.length?list.map(p=>`<article class="item">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}<div class="ic" data-id="${esc(p.id)}"><img src="${esc(pic(p))}" alt="" loading="lazy" width="96" height="96"></div><h3>${esc(p.name)}</h3><span class="unit">${esc(p.unit)}</span><div class="row"><span class="price nw">${rs(p.price)}</span>${qtyCtl(p)}</div></article>`).join(""):`<div class="empty">No products match “${esc(q)}”.</div>`;
 }
 function renderCart(){
  const ids=Object.keys(cart);
@@ -423,7 +424,7 @@ async function load(){
   const g=(row,k)=>{const key=Object.keys(row).find(h=>h.trim().toLowerCase().startsWith(k));return key?row[key]:""};
   const seen=new Set();
   const list=rows.filter(r=>String(g(r,"in stock")).trim().toLowerCase()!=="no")
-   .map(r=>mk(g(r,"product"),g(r,"pack"),g(r,"category"),g(r,"price"),g(r,"picture"),g(r,"colour")||g(r,"color"),g(r,"tag")))
+   .map(r=>mk(g(r,"product"),g(r,"pack"),g(r,"category"),g(r,"price"),g(r,"picture"),g(r,"colour")||g(r,"color"),g(r,"tag"),g(r,"image")))
    .filter(p=>p.name&&isFinite(p.price)&&p.price>=0&&!seen.has(p.id)&&seen.add(p.id));
   if(!list.length)throw new Error("no products in sheet");
   setProducts(list,list.length+" products loaded from products.xlsx. Sample prices for the school exhibition.");

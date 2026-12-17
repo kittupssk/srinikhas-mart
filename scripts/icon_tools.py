@@ -27,19 +27,19 @@ def products():
     def col(start):
         return next((i for i, h in enumerate(head) if h.startswith(start)), None)
 
-    ci = {k: col(k) for k in ("product", "pack", "category", "colour")}
+    ci = {k: col(k) for k in ("product", "pack", "category", "colour", "image")}
     for r in rows:
         name = str(r[ci["product"]] or "").strip() if ci["product"] is not None else ""
         if not name:
             continue
         get = lambda k: str(r[ci[k]] or "").strip() if ci[k] is not None and ci[k] < len(r) else ""
-        yield {"name": name, "slug": slug(name), "pack": get("pack"), "category": get("category"), "colour": get("colour")}
+        yield {"name": name, "slug": slug(name), "pack": get("pack"), "category": get("category"), "colour": get("colour"), "image": get("image")}
 
 
 def missing():
     out, seen = [], set()
     for p in products():
-        if p["slug"] in seen or (ICONS / f"{p['slug']}.svg").exists():
+        if p["slug"] in seen or p["image"] or (ICONS / f"{p['slug']}.svg").exists():
             continue
         seen.add(p["slug"])
         out.append(p)

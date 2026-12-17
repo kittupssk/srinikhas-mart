@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Srinikha's Mart product</title>
+<meta name="claude:search" content="Product detail page of a school-exhibition grocery store, opened by scanning the QR label stuck on a product. Shows the product photo, name, MRP, pack size and section, plus other products from the same section, in dark green and white.">
+<link href="vendor/fonts.css" rel="stylesheet">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#14532d">
+<link rel="icon" href="assets/app-icon-192.png">
+<link rel="apple-touch-icon" href="assets/app-icon-192.png">
+<style>
+/* VOICE everyday shop tag: friendly, quick to read on a phone after a scan
+   IDEA the shelf-edge label of a supermarket product
+   PICTURE the scanned product photo, large, with its MRP
+   COLOUR mint ground, school-uniform green #14532d, white, lime #a3e635 tags
+   TYPE Baloo 2 for names and prices, Nunito for text
+   LAYOUT phone first: picture, name, price, details, then the rest of the rack; two columns from 720px */
+:root{color-scheme:light;--bg:#f3faf5;--ink:#0f2a1a;--soft:#4d6657;--brand:#14532d;--lime:#a3e635;--line:#d5e6da;--tint:#e8f3ec}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,.price{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+a{color:var(--brand)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{background:var(--brand);padding:14px max(4vw,16px);display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.top img{width:150px;height:auto;display:block}
+.top a.shop{color:#fff;font-weight:800;text-decoration:none;border:2px solid rgb(255 255 255/.6);border-radius:999px;padding:8px 14px}
+</style>
+<header class="top"><a href="./" aria-label="Srinikha's Mart home"><img src="assets/logo-white.svg" alt="Srinikha's Mart" width="150" height="58"></a><a class="shop" href="./">Shop groceries</a></header>
+
+<style>
+.wrap{max-width:1000px;margin:0 auto;padding:22px max(4vw,16px) 40px}
+.prod{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:26px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;padding:22px}
+.pic{background:var(--tint);border-radius:18px;display:grid;place-items:center;padding:18px;aspect-ratio:1}
+.pic img{width:auto;max-width:100%;height:auto;max-height:280px;display:block}
+.sec{display:inline-block;background:var(--tint);color:var(--brand);font-weight:800;font-size:14px;border-radius:999px;padding:3px 12px}
+.prod h1{font-size:clamp(32px,6vw,46px);margin-top:10px}
+.price{display:inline-block;margin-top:12px;background:var(--lime);color:var(--ink);font-size:34px;font-weight:800;border-radius:12px;padding:4px 16px}
+.facts{margin:16px 0 0;display:grid;grid-template-columns:auto 1fr;gap:6px 14px}
+.facts dt{color:var(--soft);font-weight:700}
+.facts dd{margin:0;font-weight:800}
+.desc{margin:14px 0 0;font-size:17px}
+.note{font-size:13px;color:var(--soft);margin-top:14px}
+.rack h2{font-size:26px;margin:30px 0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.card{display:flex;flex-direction:column;align-items:center;gap:4px;background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px;text-decoration:none;color:var(--ink);text-align:center;font-weight:800;line-height:1.2}
+.card:hover,.card[aria-current=true]{border-color:var(--brand)}
+.card img{width:96px;height:96px;object-fit:contain}
+.card span{font-family:"Baloo 2",sans-serif;background:var(--lime);border-radius:999px;padding:0 10px}
+@media(max-width:640px){.prod{grid-template-columns:minmax(0,1fr)}.pic{aspect-ratio:auto;max-height:300px}}
+</style>
+<main class="wrap">
+  <article class="prod" id="prod" aria-live="polite"></article>
+  <section class="rack"><h2 id="more">More products</h2><div class="grid" id="grid"></div></section>
+</main>
+<script src="vendor/xlsx.full.min.js"></script>
+<script>
+{
+let P=[];
+const rs=n=>"₹"+Number(n).toLocaleString("en-IN");
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slugOf=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+const okImg=v=>/^[\w./-]+\.(png|jpe?g|webp|svg)$/i.test(String(v).trim());
+async function load(){
+  try{
+    const r=await fetch("products.xlsx?v="+Date.now(),{cache:"no-store"});
+    const wb=XLSX.read(await r.arrayBuffer(),{type:"array"});
+    const ws=wb.Sheets["Products"]||wb.Sheets[wb.SheetNames[0]];
+    XLSX.utils.sheet_to_json(ws,{defval:""}).forEach(row=>{
+      const g=k=>{const key=Object.keys(row).find(h=>h.trim().toLowerCase().startsWith(k));return key?row[key]:""};
+      const name=String(g("product")).trim(),price=parseFloat(String(g("price")).replace(/[^\d.]/g,""));
+      if(!name||!isFinite(price))return;
+      const id=slugOf(name),img=String(g("image")).trim();
+      P.push({id,name,price,size:String(g("pack")).trim(),sec:String(g("category")).trim()||"Groceries",img:okImg(img)?img:`icons/${id}.svg`,stock:String(g("in stock")).trim().toLowerCase()!=="no"});
+    });
+  }catch(e){}
+  try{(await (await fetch("assets/apparel.json",{cache:"no-store"})).json()).forEach(p=>P.push({id:p.id,name:p.name,price:p.price,size:p.size,sec:"Apparel · "+p.sec,img:`assets/apparel/${p.id}.svg`,desc:p.desc,stock:true}))}catch(e){}
+  if(!P.length){document.getElementById("prod").textContent="Could not load the product list. Please check your internet connection and try again.";return}
+  show();
+}
+function show(){
+  const id=location.hash.slice(1);
+  const p=P.find(x=>x.id===id)||P[0];
+  document.title=p.name+" · Srinikha's Mart";
+  document.getElementById("prod").innerHTML=`<div class="pic"><img src="${esc(p.img)}" alt="${esc(p.name)}"></div>
+   <div><span class="sec">${esc(p.sec)}</span><h1>${esc(p.name)}</h1><div class="price">MRP ${rs(p.price)}</div>
+   <dl class="facts"><dt>Pack</dt><dd>${esc(p.size||"-")}</dd><dt>Section</dt><dd>${esc(p.sec)}</dd><dt>Stock</dt><dd>${p.stock?"Available":"Out of stock"}</dd></dl>
+   ${p.desc?`<p class="desc">${esc(p.desc)}</p>`:""}<p class="note">Find it on the ${esc(p.sec)} shelf at Srinikha's Mart. Scan at the billing counter to pay.</p></div>`;
+  const more=P.filter(x=>x.sec===p.sec&&x.id!==p.id);
+  document.getElementById("more").textContent="More in "+p.sec;
+  document.getElementById("grid").innerHTML=more.map(x=>`<a class="card" href="#${esc(x.id)}"><img src="${esc(x.img)}" alt="" loading="lazy">${esc(x.name)}<span>${rs(x.price)}</span></a>`).join("");
+  window.scrollTo(0,0);
+}
+addEventListener("hashchange",()=>P.length&&show());load();
+}
+</script>
+<script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
+</body>
+</html>

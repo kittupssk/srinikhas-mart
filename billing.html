@@ -201,7 +201,7 @@ async function loadCatalogue(){
       const name=String(g("product")).trim(),price=parseFloat(String(g("price")).replace(/[^\d.]/g,""));
       if(!name||!isFinite(price)||String(g("in stock")).trim().toLowerCase()==="no")return;
       const id=slugOf(name);
-      if(!CAT[id])CAT[id]={id,name,price,unit:String(g("pack")).trim(),img:`icons/${id}.svg`};
+      if(!CAT[id])CAT[id]={id,name,price,unit:String(g("pack")).trim(),img:(/^[\w./-]+\.(png|jpe?g|webp|svg)$/i.test(String(g("image")).trim())?String(g("image")).trim():`icons/${id}.svg`)};
     });
   }catch(e){}
   bill=bill.filter(l=>CAT[l.id]);ready=true;
