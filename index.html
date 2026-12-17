@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Srinikha's Mart</title>
+<title>Srinikha's DPSS Mart</title>
 <meta name="claude:search" content="A friendly online grocery store for a school Science Exhibition project, styled like a real e-commerce site in dark green and white. Shoppers search, browse category tiles, add illustrated products with tags like Bestseller and Fresh to a basket, apply an exhibition offer code for a flat ₹10 off, and pay by scanning a UPI QR code with PhonePe or Google Pay. A pop-up with an animated anime-style girl in a green hoodie announces the exhibition offer. Includes a scrolling offer ticker, a banner with an animated cartoon family of four shopping with a trolley, and a footer, like a supermarket or kirana delivery app.">
 <link href="vendor/fonts.css" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
@@ -39,7 +39,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 .front{background:var(--brand);color:#fff;position:relative}
 .nav{display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:22px;padding:26px max(4vw,16px) 18px;max-width:1300px;margin:0 auto}
 .nav h1{margin:0;line-height:0}
-.logo img{width:clamp(170px,20vw,236px);height:auto;display:block}
+.logo img{width:clamp(190px,24vw,270px);height:auto;display:block}
 .srch{position:relative}
 .srch svg{position:absolute;left:14px;top:50%;transform:translateY(-50%);pointer-events:none}
 #q{width:100%;font-size:16px;padding:12px 16px 12px 44px;border:0;border-radius:999px;background:#fff;color:#0f2a1a;min-height:48px}
@@ -55,7 +55,7 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 <div class="ticker" aria-label="Shop announcements"><div><span><b>Science Exhibition special:</b> ₹10 off every bill with code DPSS</span><span>Quality products at unbeatable prices</span><span>Fresh stock, handpicked every day</span><span>Pay in seconds with PhonePe, Google Pay or any UPI app</span><span><b>Science Exhibition special:</b> ₹10 off every bill with code DPSS</span></div></div>
 <header class="front">
   <div class="nav">
-    <h1 class="logo"><img src="assets/logo-white.svg" alt="Srinikha's Mart" width="236" height="92"></h1>
+    <h1 class="logo"><img src="assets/logo-dpss.svg" alt="Srinikha's DPSS Mart" width="250" height="61"></h1>
     <div class="srch"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="#14532d" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg><input id="q" type="search" placeholder="Search for rice, milk, chips…" aria-label="Search products"></div>
     <div class="acts2">
       <button class="sbtn" id="openSet" aria-label="Shop settings"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10l1.5-5h15L21 10"/><path d="M4 10v10h16V10"/><path d="M3 10h18"/><path d="M10 20v-5h4v5"/></svg><span class="lbl">Shop settings</span></button>
@@ -206,11 +206,11 @@ button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-o
 </style>
 <footer class="foot">
   <div class="in">
-    <div><img src="assets/logo-white.svg" alt="Srinikha's Mart" width="180" height="70"><p>Quality products at unbeatable prices. A Grade IV Science Exhibition project that works like a real online store.</p></div>
+    <div><img src="assets/logo-dpss.svg" alt="Srinikha's DPSS Mart" width="190" height="46"><p>Quality products at unbeatable prices. A Grade IV Science Exhibition project that works like a real online store.</p></div>
     <div><h3>Shop with us</h3><p>Browse by category or search</p><p>Add to basket, apply code DPSS</p><p>Scan the QR code to pay</p></div>
     <div><h3>We accept</h3><p>PhonePe, Google Pay, Paytm and every UPI app</p><p>Sample products and prices for the exhibition</p></div>
   </div>
-  <div class="cr">© 2026 Srinikha's Mart · <a href="billing.html" style="color:#a3e635">Billing counter</a> · <a href="apparel.html" style="color:#a3e635">Apparel</a></div>
+  <div class="cr">© 2026 Srinikha's DPSS Mart · <a href="billing.html" style="color:#a3e635">Billing counter</a> · <a href="apparel.html" style="color:#a3e635">Apparel</a></div>
 </footer>
 <div class="bar" id="bar"><div><div id="bcnt">0 items</div><div class="big nw" id="btot">₹0</div></div><button id="bgo">Checkout</button></div>
 
@@ -398,7 +398,7 @@ function openBill(){
  <div class="pay">${pay}</div></div>
  <div class="acts"><button class="back" id="back">Back to shop</button><button class="ok" id="paid" ${cfg.vpa?"":"disabled"}>Payment received</button></div>`);
  $("back").onclick=close;
- $("paid").onclick=()=>{billNo++;store.set("bill",billNo);cart={};promo="";$("promo").value="";promoMsg("",1);render();show(`<div class="thanks"><h2 id="dTitle">Thank you!</h2><p>Bill ${no} paid: <b>${rs(t)}</b>. Please visit Srinikha's Mart again.</p><button class="save" id="next" style="max-width:260px">Start a new bill</button></div>`);$("next").onclick=close};
+ $("paid").onclick=()=>{billNo++;store.set("bill",billNo);cart={};promo="";$("promo").value="";promoMsg("",1);render();show(`<div class="thanks"><h2 id="dTitle">Thank you!</h2><p>Bill ${no} paid: <b>${rs(t)}</b>. Please visit Srinikha's DPSS Mart again.</p><button class="save" id="next" style="max-width:260px">Start a new bill</button></div>`);$("next").onclick=close};
  if(cfg.vpa){
   $("edit").onclick=()=>{cfg.vpa="";openBill()};
   const url=`upi://pay?pa=${cfg.vpa}&pn=${encodeURIComponent(cfg.name)}&am=${t.toFixed(2)}&cu=INR&tn=${encodeURIComponent("Bill "+no)}`;

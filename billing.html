@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Srinikha's Mart billing counter</title>
+<title>Srinikha's DPSS Mart billing counter</title>
 <meta name="claude:search" content="A cashier's billing counter screen for a school-exhibition grocery store. The cashier scans QR codes on printed product cut-outs with the device camera, each scan beeps and adds the item to the bill, then the screen totals it with an offer code and shows a UPI QR code for the customer to pay. Works like a supermarket point-of-sale (POS) till in dark green and white.">
 <link href="vendor/fonts.css" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
@@ -38,7 +38,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
 .tbtn{background:transparent;color:#fff;border:2px solid rgb(255 255 255/.55);border-radius:999px;padding:8px 14px;font-weight:800;min-height:44px}
 </style>
 <header class="top">
-  <div class="l"><img src="assets/logo-white.svg" alt="Srinikha's Mart" width="150" height="58"><h1>Billing counter</h1></div>
+  <div class="l"><img src="assets/logo-dpss.svg" alt="Srinikha's DPSS Mart" width="190" height="46"><h1>Billing counter</h1></div>
   <div class="l"><span class="meta" id="net" title="Offline status"></span><span class="meta" id="billMeta">Bill</span><button class="tbtn" id="setBtn">UPI settings</button></div>
 </header>
 
@@ -253,7 +253,7 @@ function onCode(text){
   if(text===lastCode&&now-lastAt<1500){lastAt=now;return}
   lastCode=text;lastAt=now;
   const id=idFrom(text);
-  if(!id){beep(false);say("That QR code isn't a Srinikha's Mart product.","bad");return}
+  if(!id){beep(false);say("That QR code isn't a Srinikha's DPSS Mart product.","bad");return}
   add(id);beep(true);
   const p=CAT[id];say(`Added ${p.name}, ${rs(p.price)}`,"ok",p.img);
   const f=$("flash");f.classList.remove("go");void f.offsetWidth;f.classList.add("go");
@@ -327,7 +327,7 @@ $("payBtn").onclick=()=>{
   $("back").onclick=close;
   if(cfg.vpa){try{new QRCode($("qr"),{text:`upi://pay?pa=${cfg.vpa}&pn=${encodeURIComponent(cfg.name)}&am=${t.toFixed(2)}&cu=INR&tn=${encodeURIComponent("Bill "+no)}`,width:440,height:440,correctLevel:QRCode.CorrectLevel.M})}catch(e){$("qr").textContent="QR code could not load. Check the internet connection."}}
   else bindSave(()=>$("payBtn").onclick());
-  $("paid").onclick=()=>{store.set("bill",store.get("bill",1)+1);bill=[];dpss=false;render();say("Payment received. Ready for the next customer.","ok");show(`<div class="thanks"><h2 id="dTitle">Thank you!</h2><p>Bill ${no} paid: <b>${rs(t)}</b>. Please visit Srinikha's Mart again.</p><button class="btn pri" id="nx">Next customer</button></div>`);$("nx").onclick=close};
+  $("paid").onclick=()=>{store.set("bill",store.get("bill",1)+1);bill=[];dpss=false;render();say("Payment received. Ready for the next customer.","ok");show(`<div class="thanks"><h2 id="dTitle">Thank you!</h2><p>Bill ${no} paid: <b>${rs(t)}</b>. Please visit Srinikha's DPSS Mart again.</p><button class="btn pri" id="nx">Next customer</button></div>`);$("nx").onclick=close};
 };
 
 render();loadCatalogue();

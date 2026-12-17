@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Srinikha's Mart apparel</title>
+<title>Srinikha's DPSS Mart apparel</title>
 <meta name="claude:search" content="Product detail page for the apparel section of a school-exhibition grocery store, opened by scanning a QR code on a printed clothing cut-out. Shows the garment picture on a hanger, its name, price, size and a short description, plus a list of all clothes for infants, toddlers, boys, girls, men and women in dark green and white.">
 <link href="vendor/fonts.css" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
@@ -31,7 +31,7 @@ a{color:var(--brand)}
 .top img{width:150px;height:auto;display:block}
 .top a.shop{color:#fff;font-weight:800;text-decoration:none;border:2px solid rgb(255 255 255/.6);border-radius:999px;padding:8px 14px}
 </style>
-<header class="top"><a href="./" aria-label="Srinikha's Mart home"><img src="assets/logo-white.svg" alt="Srinikha's Mart" width="150" height="58"></a><a class="shop" href="./">Shop groceries</a></header>
+<header class="top"><a href="./" aria-label="Srinikha's DPSS Mart home"><img src="assets/logo-dpss.svg" alt="Srinikha's DPSS Mart" width="190" height="46"></a><a class="shop" href="./">Shop groceries</a></header>
 
 <style>
 .wrap{max-width:1000px;margin:0 auto;padding:22px max(4vw,16px) 40px}
@@ -66,11 +66,11 @@ const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;"
 function show(){
   const id=location.hash.slice(1);
   const p=P.find(x=>x.id===id)||P[0];
-  document.title=p.name+" · Srinikha's Mart";
+  document.title=p.name+" · Srinikha's DPSS Mart";
   document.getElementById("prod").innerHTML=`<div class="pic"><img src="assets/apparel/${p.id}.svg" alt="${esc(p.name)} on a hanger"></div>
    <div><span class="sec">Apparel · ${esc(p.sec)}</span><h1>${esc(p.name)}</h1><div class="price">${rs(p.price)}</div>
    <dl class="facts"><dt>Size</dt><dd>${esc(p.size)}</dd><dt>Section</dt><dd>${esc(p.sec)}</dd></dl>
-   <p class="desc">${esc(p.desc)}</p><p class="note">Sample product and price for the Science Exhibition. Find it on the apparel rack at Srinikha's Mart.</p></div>`;
+   <p class="desc">${esc(p.desc)}</p><p class="note">Sample product and price for the Science Exhibition. Find it on the apparel rack at Srinikha's DPSS Mart.</p></div>`;
   document.getElementById("grid").innerHTML=P.map(x=>`<a class="card" href="#${x.id}" aria-current="${x.id===p.id}"><img src="assets/apparel/${x.id}.svg" alt="" loading="lazy">${esc(x.name)}<span>${rs(x.price)}</span></a>`).join("");
   window.scrollTo(0,0);
 }

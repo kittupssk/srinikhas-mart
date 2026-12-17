@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Srinikha's Mart product</title>
+<title>Srinikha's DPSS Mart product</title>
 <meta name="claude:search" content="Product detail page of a school-exhibition grocery store, opened by scanning the QR label stuck on a product. Shows the product photo, name, MRP, pack size and section, plus other products from the same section, in dark green and white.">
 <link href="vendor/fonts.css" rel="stylesheet">
 <link rel="manifest" href="manifest.webmanifest">
@@ -31,7 +31,7 @@ a{color:var(--brand)}
 .top img{width:150px;height:auto;display:block}
 .top a.shop{color:#fff;font-weight:800;text-decoration:none;border:2px solid rgb(255 255 255/.6);border-radius:999px;padding:8px 14px}
 </style>
-<header class="top"><a href="./" aria-label="Srinikha's Mart home"><img src="assets/logo-white.svg" alt="Srinikha's Mart" width="150" height="58"></a><a class="shop" href="./">Shop groceries</a></header>
+<header class="top"><a href="./" aria-label="Srinikha's DPSS Mart home"><img src="assets/logo-dpss.svg" alt="Srinikha's DPSS Mart" width="190" height="46"></a><a class="shop" href="./">Shop groceries</a></header>
 
 <style>
 .wrap{max-width:1000px;margin:0 auto;padding:22px max(4vw,16px) 40px}
@@ -86,11 +86,11 @@ async function load(){
 function show(){
   const id=location.hash.slice(1);
   const p=P.find(x=>x.id===id)||P[0];
-  document.title=p.name+" · Srinikha's Mart";
+  document.title=p.name+" · Srinikha's DPSS Mart";
   document.getElementById("prod").innerHTML=`<div class="pic"><img src="${esc(p.img)}" alt="${esc(p.name)}"></div>
    <div><span class="sec">${esc(p.sec)}</span><h1>${esc(p.name)}</h1><div class="price">MRP ${rs(p.price)}</div>
    <dl class="facts"><dt>Pack</dt><dd>${esc(p.size||"-")}</dd><dt>Section</dt><dd>${esc(p.sec)}</dd><dt>Stock</dt><dd>${p.stock?"Available":"Out of stock"}</dd></dl>
-   ${p.desc?`<p class="desc">${esc(p.desc)}</p>`:""}<p class="note">Find it on the ${esc(p.sec)} shelf at Srinikha's Mart. Scan at the billing counter to pay.</p></div>`;
+   ${p.desc?`<p class="desc">${esc(p.desc)}</p>`:""}<p class="note">Find it on the ${esc(p.sec)} shelf at Srinikha's DPSS Mart. Scan at the billing counter to pay.</p></div>`;
   const more=P.filter(x=>x.sec===p.sec&&x.id!==p.id);
   document.getElementById("more").textContent="More in "+p.sec;
   document.getElementById("grid").innerHTML=more.map(x=>`<a class="card" href="#${esc(x.id)}"><img src="${esc(x.img)}" alt="" loading="lazy">${esc(x.name)}<span>${rs(x.price)}</span></a>`).join("");

@@ -1,6 +1,6 @@
 {
-  "name": "Srinikha's Mart",
-  "short_name": "Srinikha's Mart",
+  "name": "Srinikha's DPSS Mart",
+  "short_name": "DPSS Mart",
   "description": "Grocery store and billing counter for the Science Exhibition. Works offline once opened.",
   "start_url": "./",
   "scope": "./",
