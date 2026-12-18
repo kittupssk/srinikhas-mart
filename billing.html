@@ -84,7 +84,7 @@ button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid 
     </div>
     <div class="ctl">
       <button class="btn pri" id="startBtn">Start scanner</button>
-      <button class="btn sec" id="flipBtn" type="button">Use front camera</button>
+      <button class="btn sec" id="flipBtn" type="button" hidden>Use front camera</button>
       <select id="camSel" aria-label="Choose camera" hidden></select>
     </div>
     <div class="toast" id="toast" role="status" aria-live="polite">Waiting for the first scan.</div>
@@ -261,12 +261,14 @@ function onCode(text){
 }
 
 /* ---------- camera ---------- */
-let facing=store.get("counter_facing","environment");
+const FLIP=false; // front-camera switch turned off for now
+let facing=FLIP?store.get("counter_facing","environment"):"environment";
+if(!FLIP)store.set("counter_facing","environment");
 const flipLabel=()=>{$("flipBtn").textContent=facing==="user"?"Use back camera":"Use front camera"};
 let stream=null,detector=null,canvas=document.createElement("canvas"),ctx=canvas.getContext("2d",{willReadFrequently:true}),busy=false,timer=0;
 async function listCams(){
   try{const ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==="videoinput");
-    const sel=$("camSel");sel.hidden=ds.length<3;$("flipBtn").hidden=ds.length<2;
+    const sel=$("camSel");sel.hidden=ds.length<3;$("flipBtn").hidden=!FLIP||ds.length<2;
     sel.innerHTML=ds.map((d,i)=>`<option value="${esc(d.deviceId)}">${esc(d.label||"Camera "+(i+1))}</option>`).join("");
     const cur=stream&&stream.getVideoTracks()[0].getSettings().deviceId;if(cur)sel.value=cur;}catch(e){}
 }
