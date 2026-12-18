@@ -185,7 +185,7 @@ $("connect").onclick=async()=>{
   say("kmsg","Checking the key…","info");
   try{bytes=await loadFromGitHub();parse(bytes);changes={};render();
     try{$("remember").checked?localStorage.setItem("smart_gh_token",token):localStorage.removeItem("smart_gh_token")}catch(e){}
-    $("forget").hidden=!$("remember").checked;say("kmsg","Connected. You can now change products and press Save to website.","ok")}
+    $("forget").hidden=!$("remember").checked;hush("lmsg");say("kmsg","Connected. You can now change products and press Save to website.","ok")}
   catch(e){token="";render();say("kmsg",e.message,"bad")}
 };
 $("forget").onclick=()=>{try{localStorage.removeItem("smart_gh_token")}catch(e){};token="";$("tok").value="";$("remember").checked=false;$("forget").hidden=true;render();say("kmsg","Key removed from this device.","info")};
