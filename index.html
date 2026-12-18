@@ -424,7 +424,6 @@ async function load(){
    .map(r=>mk(g(r,"product"),g(r,"pack"),g(r,"category"),g(r,"price"),g(r,"picture"),g(r,"colour")||g(r,"color"),g(r,"tag"),g(r,"image")))
    .filter(p=>p.name&&isFinite(p.price)&&p.price>=0&&!seen.has(p.id)&&seen.add(p.id));
   if(!list.length)throw new Error("no products in sheet");
-  try{(await (await fetch("assets/apparel.json")).json()).forEach(a=>{const p=mk(a.name,a.size,"Apparel",a.price,"box","#a3e635","",`assets/apparel/${a.id}.svg`);if(p.name&&!seen.has(p.id)){seen.add(p.id);list.push(p)}})}catch(e){}
   setProducts(list,list.length+" products loaded from products.xlsx. Sample prices for the school exhibition.",true);
  }catch(e){setProducts(FALLBACK,"Showing the built-in sample list (products.xlsx could not be read). Sample prices for the school exhibition.",true)}
  if(location.hash==="#basket")setTimeout(()=>$("cartBox").scrollIntoView({behavior:"smooth",block:"start"}),300);

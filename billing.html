@@ -186,12 +186,8 @@ let cfg=store.get("cfg",{vpa:"",name:"Srinikha's Mart"});
 let lastNew="",ready=false;
 const live=()=>bill.filter(l=>CAT[l.id]);
 
-/* ---------- catalogue: apparel + groceries ---------- */
+/* ---------- catalogue (groceries and apparel, from products.xlsx) ---------- */
 async function loadCatalogue(){
-  try{
-    const a=await (await fetch("assets/apparel.json",{cache:"no-store"})).json();
-    a.forEach(p=>CAT[p.id]={id:p.id,name:p.name,price:p.price,unit:p.size,img:`assets/apparel/${p.id}.svg`});
-  }catch(e){}
   try{
     const r=await fetch("products.xlsx?v="+Date.now(),{cache:"no-store"});
     const wb=XLSX.read(await r.arrayBuffer(),{type:"array"});
@@ -244,7 +240,8 @@ function idFrom(text){
   const t=String(text).trim();
   let m=t.match(/#([a-z0-9-]+)\s*$/i)||t.match(/[?&]item=([a-z0-9-]+)/i)||t.match(/^item:([a-z0-9-]+)$/i);
   const id=m?m[1].toLowerCase():slugOf(t);
-  return CAT[id]?id:null;
+  if(CAT[id])return id;
+  const k=id.replace(/-/g,"");return Object.keys(CAT).find(x=>x.replace(/-/g,"")===k)||null;
 }
 let lastCode="",lastAt=0;
 function onCode(text){

@@ -76,6 +76,7 @@ function buy(p){const k=p.name.toLowerCase(),n=cartGet()[k]||0,tot=Object.values
   return `<div class="buy">${n?`<div class="qty"><button data-d="-1" aria-label="Remove one">−</button><span>${n}</span><button data-d="1" aria-label="Add one more">+</button></div>`:`<button class="addb" data-d="1">Add to basket</button>`}
    <a class="gob" href="index.html#basket">View basket${tot?` (${tot})`:""}</a></div>`}
 function change(p,d){const c=cartGet(),k=p.name.toLowerCase();c[k]=(c[k]||0)+d;if(c[k]<=0)delete c[k];cartSet(c);show(true)}
+const same=(a,b)=>String(a).replace(/-/g,"")===String(b).replace(/-/g,"");
 const okImg=v=>/^[\w./-]+\.(png|jpe?g|webp|svg)$/i.test(String(v).trim());
 async function load(){
   try{
@@ -87,16 +88,17 @@ async function load(){
       const name=String(g("product")).trim(),price=parseFloat(String(g("price")).replace(/[^\d.]/g,""));
       if(!name||!isFinite(price))return;
       const id=slugOf(name),img=String(g("image")).trim();
-      P.push({id,name,price,size:String(g("pack")).trim(),sec:String(g("category")).trim()||"Groceries",img:okImg(img)?img:`icons/${id}.svg`,stock:String(g("in stock")).trim().toLowerCase()!=="no"});
+      const cat=String(g("category")).trim()||"Groceries",sub=String(g("section")).trim();
+      P.push({id,name,price,size:String(g("pack")).trim(),sec:sub?cat+" · "+sub:cat,desc:String(g("description")).trim(),img:okImg(img)?img:`icons/${id}.svg`,stock:String(g("in stock")).trim().toLowerCase()!=="no"});
     });
   }catch(e){}
-  try{(await (await fetch("assets/apparel.json",{cache:"no-store"})).json()).forEach(p=>P.push({id:p.id,name:p.name,price:p.price,size:p.size,sec:"Apparel · "+p.sec,img:`assets/apparel/${p.id}.svg`,desc:p.desc,stock:true}))}catch(e){}
   if(!P.length){document.getElementById("prod").textContent="Could not load the product list. Please check your internet connection and try again.";return}
   show();
 }
 function show(keep){
   const id=location.hash.slice(1);
-  const p=P.find(x=>x.id===id)||P[0];
+  const p=P.find(x=>same(x.id,id));
+  if(!p){document.getElementById("prod").innerHTML=`<div><h1>Product not found</h1><p class="note">This product is no longer sold at Srinikha's DPSS Mart. <a href="index.html">Go to the shop</a></p></div>`;document.getElementById("grid").innerHTML="";return}
   document.title=p.name+" · Srinikha's DPSS Mart";
   document.getElementById("prod").innerHTML=`<div class="pic"><img src="${esc(p.img)}" alt="${esc(p.name)}"></div>
    <div><span class="sec">${esc(p.sec)}</span><h1>${esc(p.name)}</h1><div class="price">MRP ${rs(p.price)}</div>${buy(p)}

@@ -58,24 +58,38 @@ a{color:var(--brand)}
   <article class="prod" id="prod" aria-live="polite"></article>
   <section class="rack"><h2>More in Apparel</h2><div class="grid" id="grid"></div></section>
 </main>
+<script src="vendor/xlsx.full.min.js"></script>
 <script>
 {
 let P=[];
+const slugOf=n=>String(n).toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"");
+const same=(a,b)=>String(a).replace(/-/g,"")===String(b).replace(/-/g,"");
 const rs=n=>"₹"+n.toLocaleString("en-IN");
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function show(){
   const id=location.hash.slice(1);
-  const p=P.find(x=>x.id===id)||P[0];
+  const p=P.find(x=>same(x.id,id))||P[0];
   document.title=p.name+" · Srinikha's DPSS Mart";
-  document.getElementById("prod").innerHTML=`<div class="pic"><img src="assets/apparel/${p.id}.svg" alt="${esc(p.name)} on a hanger"></div>
-   <div><span class="sec">Apparel · ${esc(p.sec)}</span><h1>${esc(p.name)}</h1><div class="price">${rs(p.price)}</div>
-   <dl class="facts"><dt>Size</dt><dd>${esc(p.size)}</dd><dt>Section</dt><dd>${esc(p.sec)}</dd></dl>
-   <p class="desc">${esc(p.desc)}</p><p class="note">Sample product and price for the Science Exhibition. Find it on the apparel rack at Srinikha's DPSS Mart.</p></div>`;
-  document.getElementById("grid").innerHTML=P.map(x=>`<a class="card" href="#${x.id}" aria-current="${x.id===p.id}"><img src="assets/apparel/${x.id}.svg" alt="" loading="lazy">${esc(x.name)}<span>${rs(x.price)}</span></a>`).join("");
+  document.getElementById("prod").innerHTML=`<div class="pic"><img src="${esc(p.img)}" alt="${esc(p.name)} on a hanger"></div>
+   <div><span class="sec">Apparel${p.sec?" · "+esc(p.sec):""}</span><h1>${esc(p.name)}</h1><div class="price">${rs(p.price)}</div>
+   <dl class="facts"><dt>Size</dt><dd>${esc(p.size)}</dd><dt>Section</dt><dd>${esc(p.sec||"Apparel")}</dd></dl>
+   ${p.desc?`<p class="desc">${esc(p.desc)}</p>`:""}<p class="note">Sample product and price for the Science Exhibition. Find it on the apparel rack at Srinikha's DPSS Mart.</p></div>`;
+  document.getElementById("grid").innerHTML=P.map(x=>`<a class="card" href="#${x.id}" aria-current="${x.id===p.id}"><img src="${esc(x.img)}" alt="" loading="lazy">${esc(x.name)}<span>${rs(x.price)}</span></a>`).join("");
   window.scrollTo(0,0);
 }
 addEventListener("hashchange",show);
-fetch("assets/apparel.json",{cache:"no-store"}).then(r=>r.json()).then(d=>{P=d;show()}).catch(()=>{document.getElementById("prod").textContent="Could not load the product list. Please check your internet connection and try again."});
+(async()=>{try{
+  const r=await fetch("products.xlsx?v="+Date.now(),{cache:"no-store"});const wb=XLSX.read(await r.arrayBuffer(),{type:"array"});
+  const ws=wb.Sheets["Products"]||wb.Sheets[wb.SheetNames[0]];
+  XLSX.utils.sheet_to_json(ws,{defval:""}).forEach(row=>{
+    const g=k=>{const key=Object.keys(row).find(h=>h.trim().toLowerCase().startsWith(k));return key?row[key]:""};
+    const name=String(g("product")).trim(),price=parseFloat(String(g("price")).replace(/[^\d.]/g,""));
+    if(!name||!isFinite(price)||String(g("category")).trim().toLowerCase()!=="apparel"||String(g("in stock")).trim().toLowerCase()==="no")return;
+    const id=slugOf(name),img=String(g("image")).trim();
+    P.push({id,name,price,size:String(g("pack")).trim(),sec:String(g("section")).trim(),desc:String(g("description")).trim(),img:/^[\w./-]+\.(png|jpe?g|webp|svg)$/i.test(img)?img:`icons/${id}.svg`});
+  });
+  if(!P.length)throw 0;show();
+ }catch(e){document.getElementById("prod").textContent="Could not load the product list. Please check your internet connection and try again."}})();
 }
 </script>
 <script>if("serviceWorker" in navigator)addEventListener("load",()=>navigator.serviceWorker.register("sw.js").catch(()=>{}));</script>
