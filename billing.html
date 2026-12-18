@@ -187,6 +187,7 @@ let lastNew="",ready=false;
 const live=()=>bill.filter(l=>CAT[l.id]);
 
 /* ---------- catalogue (groceries and apparel, from products.xlsx) ---------- */
+const OOS={};
 async function loadCatalogue(){
   try{
     const r=await fetch("products.xlsx?v="+Date.now(),{cache:"no-store"});
@@ -195,7 +196,8 @@ async function loadCatalogue(){
     XLSX.utils.sheet_to_json(ws,{defval:""}).forEach(row=>{
       const g=k=>{const key=Object.keys(row).find(h=>h.trim().toLowerCase().startsWith(k));return key?row[key]:""};
       const name=String(g("product")).trim(),price=parseFloat(String(g("price")).replace(/[^\d.]/g,""));
-      if(!name||!isFinite(price)||String(g("in stock")).trim().toLowerCase()==="no")return;
+      if(name&&String(g("in stock")).trim().toLowerCase()==="no"){OOS[slugOf(name).replace(/-/g,"")]=name;return}
+      if(!name||!isFinite(price))return;
       const id=slugOf(name);
       if(!CAT[id])CAT[id]={id,name,price,unit:String(g("pack")).trim(),img:(/^[\w./-]+\.(png|jpe?g|webp|svg)$/i.test(String(g("image")).trim())?String(g("image")).trim():`icons/${id}.svg`)};
     });
@@ -250,7 +252,7 @@ function onCode(text){
   if(text===lastCode&&now-lastAt<1500){lastAt=now;return}
   lastCode=text;lastAt=now;
   const id=idFrom(text);
-  if(!id){beep(false);say("That QR code isn't a Srinikha's DPSS Mart product.","bad");return}
+  if(!id){beep(false);const m=String(text).match(/#([a-z0-9-]+)\s*$/i),o=m&&OOS[m[1].toLowerCase().replace(/-/g,"")];say(o?`${o} is out of stock. Please put it back on the shelf.`:"That QR code isn't a Srinikha's DPSS Mart product.","bad");return}
   add(id);beep(true);
   const p=CAT[id];say(`Added ${p.name}, ${rs(p.price)}`,"ok",p.img);
   const f=$("flash");f.classList.remove("go");void f.offsetWidth;f.classList.add("go");

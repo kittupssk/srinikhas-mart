@@ -60,3 +60,6 @@ On the website, click **Shop settings** and enter your PhonePe UPI ID (PhonePe â
 The QR code uses the standard `upi://pay` format with the payee's UPI ID, the name and the bill total. The website cannot see whether a payment arrived, so check your UPI app, then click **Payment received** to start the next bill.
 
 Products and prices are sample values for the school exhibition.
+
+## Shop manager (mark No stock or delete products)
+Open `manage.html` (https://kittupssk.github.io/srinikhas-mart/manage.html). Connect once with a fine-grained GitHub token that has **Contents: Read and write** on this repository only. Tap **No stock** / **Back in stock** / **Delete**, then **Save to website**. The page edits only the In Stock cells (or blanks deleted rows) in `products.xlsx`, so formatting and notes are kept. No stock items are hidden from the shop, apparel page and billing counter.
