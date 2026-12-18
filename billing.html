@@ -271,8 +271,14 @@ async function start(deviceId){
   stop();
   if(!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){say("This browser can't use the camera. Use Chrome or Safari, or add items by name.","bad");return}
   try{
-    stream=await navigator.mediaDevices.getUserMedia({video:deviceId?{deviceId:{exact:deviceId},width:{ideal:1280}}:{facingMode:{ideal:"environment"},width:{ideal:1280}},audio:false});
-  }catch(e){say("Camera permission was blocked. Allow the camera in the browser's address bar, then press Start scanner again.","bad");return}
+    const tries=[deviceId?{deviceId:{exact:deviceId},width:{ideal:1280}}:null,{facingMode:{ideal:"environment"},width:{ideal:1280}},true].filter(Boolean);
+    let err;for(const video of tries){try{stream=await navigator.mediaDevices.getUserMedia({video,audio:false});break}catch(e){err=e;if(e&&(e.name==="NotAllowedError"||e.name==="SecurityError"))break}}
+    if(!stream)throw err;
+  }catch(e){const n=e&&e.name;
+    say(n==="NotAllowedError"||n==="SecurityError"?"Camera permission is blocked for this site. Tap the icon at the left of the address bar, then Permissions, Camera, Allow. Then press Start scanner again.":
+        n==="NotReadableError"||n==="AbortError"?"The camera is being used by another app. Close the Camera app or any video call, then press Start scanner again.":
+        n==="NotFoundError"||n==="OverconstrainedError"?"No camera was found on this device. Add items by name below.":
+        "The camera could not start ("+(n||"unknown error")+"). Reload the page and press Start scanner again.","bad");return}
   const v=$("vid");v.srcObject=stream;await v.play().catch(()=>{});
   $("cam").classList.add("on");$("startBtn").textContent="Stop scanner";
   if("BarcodeDetector" in window){try{const f=await BarcodeDetector.getSupportedFormats();if(f.includes("qr_code"))detector=new BarcodeDetector({formats:["qr_code"]})}catch(e){detector=null}}
