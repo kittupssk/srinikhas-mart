@@ -2,7 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>html{touch-action:manipulation;-webkit-text-size-adjust:100%}</style>
+<script>/* no zoom: pinch (iPhone/iPad), Ctrl + scroll and Ctrl +/- (computers) */
+["gesturestart","gesturechange","gestureend"].forEach(e=>document.addEventListener(e,ev=>ev.preventDefault(),{passive:false}));
+document.addEventListener("touchmove",e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});
+addEventListener("wheel",e=>{if(e.ctrlKey||e.metaKey)e.preventDefault()},{passive:false});
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&["+","-","=","_","0"].includes(e.key))e.preventDefault()});</script>
 <title>Srinikha's DPSS Mart billing counter</title>
 <meta name="claude:search" content="A cashier's billing counter screen for a school-exhibition grocery store. The cashier scans QR codes on printed product cut-outs with the device camera, each scan beeps and adds the item to the bill, then the screen totals it with an offer code and shows a UPI QR code for the customer to pay. Works like a supermarket point-of-sale (POS) till in dark green and white.">
 <link href="vendor/fonts.css" rel="stylesheet">

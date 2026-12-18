@@ -2,7 +2,13 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<style>html{touch-action:manipulation;-webkit-text-size-adjust:100%}</style>
+<script>/* no zoom: pinch (iPhone/iPad), Ctrl + scroll and Ctrl +/- (computers) */
+["gesturestart","gesturechange","gestureend"].forEach(e=>document.addEventListener(e,ev=>ev.preventDefault(),{passive:false}));
+document.addEventListener("touchmove",e=>{if(e.touches.length>1||(e.scale&&e.scale!==1))e.preventDefault()},{passive:false});
+addEventListener("wheel",e=>{if(e.ctrlKey||e.metaKey)e.preventDefault()},{passive:false});
+addEventListener("keydown",e=>{if((e.ctrlKey||e.metaKey)&&["+","-","=","_","0"].includes(e.key))e.preventDefault()});</script>
 <title>Srinikha's DPSS Mart</title>
 <meta name="claude:search" content="A friendly online grocery store for a school Science Exhibition project, styled like a real e-commerce site in dark green and white. Shoppers search, browse category tiles, add illustrated products with tags like Bestseller and Fresh to a basket, apply an exhibition offer code for a flat ₹10 off, and pay by scanning a UPI QR code with PhonePe or Google Pay. A pop-up with an animated anime-style girl in a green hoodie announces the exhibition offer. Includes a scrolling offer ticker, a banner with an animated cartoon family of four shopping with a trolley, and a footer, like a supermarket or kirana delivery app.">
 <link href="vendor/fonts.css" rel="stylesheet">
