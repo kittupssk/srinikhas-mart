@@ -328,7 +328,7 @@ const shape=(k,c)=>{
 };
 
 const $=id=>document.getElementById(id);
-const count=()=>Object.values(cart).reduce((a,b)=>a+b,0);
+const count=()=>Object.entries(cart).reduce((a,[id,n])=>a+(P.some(p=>p.id===id)?n:0),0);
 const subtotal=()=>Object.entries(cart).reduce((s,[id,n])=>s+(P.find(p=>p.id===id)?.price||0)*n,0);
 const PROMOS={DPSS:{label:"DPSS offer (₹10 off)",flat:10}};
 let promo=store.get("promo","");
@@ -347,14 +347,14 @@ function renderGrid(){
  $("grid").innerHTML=list.length?list.map(p=>`<article class="item">${p.tag?`<span class="tag">${esc(p.tag)}</span>`:""}<div class="ic" data-id="${esc(p.id)}"><img src="${esc(pic(p))}" alt="" loading="lazy" width="96" height="96"></div><h3>${esc(p.name)}</h3><span class="unit">${esc(p.unit)}</span><div class="row"><span class="price nw">${rs(p.price)}</span>${qtyCtl(p)}</div></article>`).join(""):`<div class="empty">No products match “${esc(q)}”.</div>`;
 }
 function renderCart(){
- const ids=Object.keys(cart);
+ const ids=Object.keys(cart).filter(id=>P.some(x=>x.id===id));
  $("lines").innerHTML=ids.length?ids.map(id=>{const p=P.find(x=>x.id===id);return `<div class="ln"><div><b>${esc(p.name)}</b><small>${esc(p.unit)} · ${rs(p.price)} each</small></div>${qtyCtl(p)}<b class="nw">${rs(p.price*cart[id])}</b></div>`}).join(""):`<div class="empty">Your basket is empty. Add something from the shelf.</div>`;
  const c=count(),t=total(),lbl=c+(c===1?" item":" items");
  $("cnt").textContent=lbl;$("ncount").textContent=c;$("bcnt").textContent=lbl;$("total").textContent=rs(t);$("btot").textContent=rs(t);
  const d=discount();$("subRow").hidden=$("discRow").hidden=!d;$("sub").textContent=rs(subtotal());$("disc").textContent="−"+rs(d);
  $("checkout").disabled=!c;$("bgo").disabled=!c;
 }
-function render(){renderGrid();renderCart();store.set("cart2",cart);store.set("promo",promo)}
+function render(){renderGrid();renderCart();if(ready){store.set("cart2",cart);store.set("promo",promo)}}
 function promoMsg(t,ok){const m=$("pmsg");m.textContent=t;m.className="pmsg "+(ok?"good":"bad")}
 function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];render()}
 
@@ -404,9 +404,10 @@ function openBill(){
  }else bindSave(openBill);
 }
 
-function setProducts(list,msg){
+let ready=false;
+function setProducts(list,msg,final){
  P=list;CATS=["All",...new Set(P.map(p=>p.cat))];if(!CATS.includes(cat))cat="All";
- for(const id of Object.keys(cart))if(!P.some(p=>p.id===id))delete cart[id];
+ if(final){ready=true;for(const id of Object.keys(cart))if(!P.some(p=>p.id===id))delete cart[id];}
  $("src").textContent=msg;renderCats();render();
 }
 async function load(){
@@ -423,8 +424,10 @@ async function load(){
    .map(r=>mk(g(r,"product"),g(r,"pack"),g(r,"category"),g(r,"price"),g(r,"picture"),g(r,"colour")||g(r,"color"),g(r,"tag"),g(r,"image")))
    .filter(p=>p.name&&isFinite(p.price)&&p.price>=0&&!seen.has(p.id)&&seen.add(p.id));
   if(!list.length)throw new Error("no products in sheet");
-  setProducts(list,list.length+" products loaded from products.xlsx. Sample prices for the school exhibition.");
- }catch(e){setProducts(FALLBACK,"Showing the built-in sample list (products.xlsx could not be read). Sample prices for the school exhibition.")}
+  try{(await (await fetch("assets/apparel.json")).json()).forEach(a=>{const p=mk(a.name,a.size,"Apparel",a.price,"box","#a3e635","",`assets/apparel/${a.id}.svg`);if(p.name&&!seen.has(p.id)){seen.add(p.id);list.push(p)}})}catch(e){}
+  setProducts(list,list.length+" products loaded from products.xlsx. Sample prices for the school exhibition.",true);
+ }catch(e){setProducts(FALLBACK,"Showing the built-in sample list (products.xlsx could not be read). Sample prices for the school exhibition.",true)}
+ if(location.hash==="#basket")setTimeout(()=>$("cartBox").scrollIntoView({behavior:"smooth",block:"start"}),300);
 }
 const sale=$("sale");
 try{if(sessionStorage.getItem("offerClosed"))sale.hidden=true}catch(e){}
