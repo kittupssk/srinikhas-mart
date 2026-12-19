@@ -280,30 +280,70 @@ tfoot .sub td{font-size:16px;padding-top:4px}tfoot td{border:0;font-family:"Balo
 {
 const SHAPES=["sack","packet","box","bottle","bar","tub","fruit"];
 const FALLBACK=[
- ["Moong Dal","500 g","Grains & dals",70,"packet","#8ac926"],
- ["Kabuli Chana","500 g","Grains & dals",65,"packet","#d4a373"],
- ["Wheat Atta","1 kg","Grains & dals",55,"sack","#f2cc8f"],
- ["Sugar","1 kg","Grains & dals",48,"packet","#90e0ef"],
- ["Potato Chips","52 g","Snacks",20,"packet","#ffd166"],
- ["Cream Biscuits","120 g","Snacks",30,"box","#ef476f"],
- ["Namkeen Mixture","200 g","Snacks",50,"packet","#f77f00"],
- ["Chocolate Bar","50 g","Snacks",40,"bar","#7f4f24"],
- ["Instant Noodles","70 g","Snacks",14,"packet","#fcbf49"],
- ["Curd","400 g","Dairy & drinks",35,"tub","#ffffff"],
- ["Butter","100 g","Dairy & drinks",58,"box","#ffe066"],
- ["Orange Juice","1 L","Dairy & drinks",110,"bottle","#fb8500"],
- ["Tea Powder","250 g","Dairy & drinks",140,"box","#2a9d8f"],
- ["Bath Soap","100 g","Personal care",40,"bar","#b5179e"],
- ["Toothpaste","150 g","Personal care",55,"box","#e63946"],
- ["Shampoo","180 ml","Personal care",120,"bottle","#7209b7"],
- ["Hand Wash","200 ml","Personal care",99,"bottle","#06d6a0"],
- ["Dish Wash Bar","200 g","Household",10,"bar","#80ed99"],
- ["Detergent Powder","1 kg","Household",120,"packet","#4361ee"],
- ["Floor Cleaner","500 ml","Household",105,"bottle","#3a86ff"],
- ["Bananas","1 dozen","Fruits & veggies",60,"fruit","#ffd60a"],
- ["Tomatoes","1 kg","Fruits & veggies",30,"fruit","#ef233c"],
- ["Onions","1 kg","Fruits & veggies",40,"fruit","#9d4edd"]
-].map(p=>mk(p[0],p[1],p[2],p[3],p[4],p[5],{"Toor Dal":"Bestseller","Potato Chips":"Bestseller","Bananas":"Fresh","Tomatoes":"Fresh","Toned Milk":"Fresh","Chocolate Bar":"Kids' pick","Detergent Powder":"Value pick"}[p[0]]||""));
+ ["Gillette Guard Razor", "1 razor", "Personal care", 30, "packet", "#38bdf8", "New", "assets/products/gillette-guard-razor.png"],
+ ["Parachute Coconut Oil", "Small bottle", "Personal care", 20, "packet", "#1d4ed8", "New", "assets/products/parachute-coconut-oil.png"],
+ ["Alpenliebe Lollipop", "1 lollipop", "Snacks", 5, "packet", "#eab308", "New", "assets/products/alpenliebe-lollipop.png"],
+ ["Colgate Strong Teeth", "18 g", "Personal care", 10, "packet", "#dc2626", "New", "assets/products/colgate-strong-teeth.png"],
+ ["Dettol Original Soap", "Small bar", "Personal care", 10, "packet", "#16a34a", "New", "assets/products/dettol-original-soap.png"],
+ ["Navratna Cool Oil", "Sachet", "Personal care", 2, "packet", "#e11d48", "New", "assets/products/navratna-cool-oil.png"],
+ ["Comfort Perfume Deluxe", "Sachet", "Household", 4, "packet", "#6d28d9", "New", "assets/products/comfort-perfume-deluxe-royale.png"],
+ ["Cadbury Gems", "Small pack", "Snacks", 5, "packet", "#7c3aed", "New", "assets/products/cadbury-gems.png"],
+ ["Pond's Dreamflower Talc", "Small bottle", "Personal care", 59, "packet", "#ec4899", "New", "assets/products/ponds-dreamflower-talc.png"],
+ ["Britannia Milk Bikis", "Small pack", "Snacks", 10, "packet", "#0ea5e9", "New", "assets/products/britannia-milk-bikis.png"],
+ ["Comfort Morning Fresh", "Sachet", "Household", 4, "packet", "#2563eb", "New", "assets/products/comfort-morning-fresh.png"],
+ ["MTR Sambar Powder", "Sachet", "Masalas & spices", 10, "packet", "#dc2626", "New", "assets/products/mtr-sambar-powder.png"],
+ ["Horlicks Classic Malt", "Sachet", "Dairy & drinks", 5, "packet", "#1e40af", "New", "assets/products/horlicks-classic-malt.png"],
+ ["Maggi Masala Noodles", "Single pack", "Snacks", 14, "packet", "#facc15", "New", "assets/products/maggi-masala-noodles.png"],
+ ["Polo Mint", "1 roll", "Snacks", 5, "packet", "#65a30d", "New", "assets/products/polo-mint.png"],
+ ["Bru Instant Coffee", "Sachet", "Dairy & drinks", 5, "packet", "#166534", "New", "assets/products/bru-instant-coffee.png"],
+ ["Little Chefs Kitchen Set", "1 set", "Toys & sports", 100, "box", "#f472b6", "New", "assets/products/little-chefs-kitchen-set.png"],
+ ["Dry Fruits & Seeds Combo", "1 box", "Dry fruits & seeds", 50, "box", "#ca8a04", "New", "assets/products/dry-fruits-seeds-combo.png"],
+ ["Toy Set", "1 box", "Toys & sports", 100, "box", "#eab308", "New", "assets/products/toy-set.png"],
+ ["Spider-Man Toy", "1 pc", "Toys & sports", 50, "box", "#dc2626", "New", "assets/products/spider-man-toy.png"],
+ ["Water Dispenser Toy", "1 pc", "Toys & sports", 30, "bottle", "#14b8a6", "New", "assets/products/water-dispenser-toy.png"],
+ ["Meera Anti Dandruff Shampoo", "1 sachet", "Personal care", 2, "packet", "#db2777", "New", "assets/products/meera-anti-dandruff-shampoo.png"],
+ ["Boost Sachet", "10 g", "Dairy & drinks", 5, "packet", "#dc2626", "New", "assets/products/boost-sachet.png"],
+ ["Tea Country Green Tea", "1 bag", "Dairy & drinks", 10, "packet", "#65a30d", "New", "assets/products/tea-country-green-tea.png"],
+ ["Toor Dal (Kandi Pappu)", "1 kg", "Grains & dals", 160, "packet", "#eab308", "New", "assets/products/toor-dal-kandi-pappu.png"],
+ ["Green Gram (Pesalu)", "1 kg", "Grains & dals", 120, "packet", "#4d7c0f", "New", "assets/products/green-gram-pesalu.png"],
+ ["Fenugreek (Menthulu)", "1 kg", "Masalas & spices", 150, "packet", "#ca8a04", "New", "assets/products/fenugreek-menthulu.png"],
+ ["Chana Dal (Senaga Pappu)", "1 kg", "Grains & dals", 100, "packet", "#f59e0b", "New", "assets/products/chana-dal-senaga-pappu.png"],
+ ["Mustard (Aavalu)", "1 kg", "Masalas & spices", 120, "packet", "#3f3f46", "New", "assets/products/mustard-aavalu.png"],
+ ["Ragi (Ragulu)", "1 kg", "Grains & dals", 60, "packet", "#9a3412", "New", "assets/products/ragi-ragulu.png"],
+ ["Urad Dal (Minapa Pappu)", "1 kg", "Grains & dals", 140, "packet", "#e7e5e4", "New", "assets/products/urad-dal-minapa-pappu.png"],
+ ["Cumin (Jeelakarra)", "1 kg", "Masalas & spices", 400, "packet", "#78716c", "New", "assets/products/cumin-jeelakarra.png"],
+ ["Barley (Barli Biyyam)", "1 kg", "Grains & dals", 100, "packet", "#d6d3d1", "New", "assets/products/barley-barli-biyyam.png"],
+ ["Rice Flour (Biyyam Pindi)", "1 kg", "Grains & dals", 60, "packet", "#f5f5f4", "New", "assets/products/rice-flour-biyyam-pindi.png"],
+ ["Raw Rice (Biyyam)", "1 kg", "Grains & dals", 60, "packet", "#fef3c7", "New", "assets/products/raw-rice-biyyam.png"],
+ ["Diary Notebook", "1 pc", "Stationery", 45, "box", "#a16207", "New", "assets/products/diary-notebook.png"],
+ ["Happy Friends Pencil", "1 pc", "Stationery", 10, "bottle", "#38bdf8", "New", "assets/products/happy-friends-pencil.png"],
+ ["Eraser", "1 pc", "Stationery", 5, "box", "#93c5fd", "New", "assets/products/eraser.png"],
+ ["Sharpener", "1 pc", "Stationery", 5, "box", "#2563eb", "New", "assets/products/sharpener.png"],
+ ["Sea Animals Crayons", "6 colours", "Stationery", 30, "box", "#1d4ed8", "New", "assets/products/sea-animals-crayons.png"],
+ ["Stickers", "1 sheet", "Stationery", 20, "packet", "#a855f7", "New", "assets/products/stickers.png"],
+ ["Cadbury Perk", "1 bar", "Snacks", 10, "packet", "#6d28d9", "New", "assets/products/cadbury-perk.png"],
+ ["Act II Golden Sizzle Popcorn", "1 pack", "Snacks", 20, "packet", "#2563eb", "New", "assets/products/act-ii-golden-sizzle-popcorn.png"],
+ ["Jeep Toy", "1 pc", "Toys & sports", 50, "box", "#84cc16", "New", "assets/products/jeep-toy.png"],
+ ["Girl Doll Toy", "1 pc", "Toys & sports", 50, "box", "#ec4899", "New", "assets/products/girl-doll-toy.png"],
+ ["Bag of Apples", "1 bag", "Fruits & veggies", 65, "packet", "#dc2626", "New", "assets/products/bag-of-apples.png"],
+ ["Milk", "500 ml", "Dairy & drinks", 25, "packet", "#1d4ed8", "New", "assets/products/milk.png"],
+ ["Bread", "1 loaf", "Dairy & drinks", 60, "packet", "#d97706", "New", "assets/products/bread.png"],
+ ["Baby romper", "0–12 months", "Apparel", 299, "box", "#a3e635", "", "assets/apparel/baby-romper.svg"],
+ ["Baby frock", "6–24 months", "Apparel", 449, "box", "#a3e635", "", "assets/apparel/baby-frock.svg"],
+ ["Toddler T-shirt", "1–3 years", "Apparel", 199, "box", "#a3e635", "", "assets/apparel/toddler-tshirt.svg"],
+ ["Toddler shorts", "1–3 years", "Apparel", 179, "box", "#a3e635", "", "assets/apparel/toddler-shorts.svg"],
+ ["Toddler hoodie", "1–3 years", "Apparel", 399, "box", "#a3e635", "", "assets/apparel/toddler-hoodie.svg"],
+ ["Boys T-shirt", "4–12 years", "Apparel", 249, "box", "#a3e635", "", "assets/apparel/boys-tshirt.svg"],
+ ["Boys checked shirt", "4–12 years", "Apparel", 499, "box", "#a3e635", "", "assets/apparel/boys-checked-shirt.svg"],
+ ["Boys jeans", "4–12 years", "Apparel", 699, "box", "#a3e635", "", "assets/apparel/boys-jeans.svg"],
+ ["Girls party frock", "4–10 years", "Apparel", 599, "box", "#a3e635", "", "assets/apparel/girls-party-frock.svg"],
+ ["Girls skirt", "4–12 years", "Apparel", 349, "box", "#a3e635", "", "assets/apparel/girls-skirt.svg"],
+ ["Men's formal shirt", "S–XXL", "Apparel", 899, "box", "#a3e635", "", "assets/apparel/mens-formal-shirt.svg"],
+ ["Men's kurta", "S–XXL", "Apparel", 799, "box", "#a3e635", "", "assets/apparel/mens-kurta.svg"],
+ ["Men's trousers", "30–40 waist", "Apparel", 1099, "box", "#a3e635", "", "assets/apparel/mens-trousers.svg"],
+ ["Women's kurti", "S–XXL", "Apparel", 699, "box", "#a3e635", "", "assets/apparel/womens-kurti.svg"],
+ ["Women's anarkali", "S–XL", "Apparel", 1499, "box", "#a3e635", "", "assets/apparel/womens-anarkali.svg"]
+].map(p=>mk(...p));
 let P=FALLBACK,CATS=[];
 function mk(name,unit,cat,price,kind,col,tag,img){
  name=String(name??"").trim();
@@ -314,7 +354,7 @@ function mk(name,unit,cat,price,kind,col,tag,img){
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const rs=n=>"₹"+n.toLocaleString("en-IN",{maximumFractionDigits:2});
 const store={get(k,d){try{const v=localStorage.getItem("smart_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem("smart_"+k,JSON.stringify(v))}catch(e){}}};
-let cart=store.get("cart2",{"sona masoori rice":1,"toor dal":1,"potato chips":2,"toned milk":2,"bananas":1});
+let cart=store.get("cart2",{});
 let cfg=store.get("cfg",{vpa:"",name:"Srinikha's Mart"});
 let billNo=store.get("bill",1);
 let cat="All",q="";
